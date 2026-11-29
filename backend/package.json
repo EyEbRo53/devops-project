@@ -1,0 +1,36 @@
+{
+  "name": "url-shortener-backend",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Backend API for the URL shortener",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint src tests ../frontend/script.js",
+    "format": "prettier --write src tests ../frontend",
+    "format:check": "prettier --check src tests ../frontend"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "collectCoverageFrom": [
+      "src/**/*.js",
+      "!src/server.js"
+    ]
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.1179.0",
+    "@aws-sdk/lib-dynamodb": "^3.1179.0",
+    "express": "^5.3.0"
+  },
+  "devDependencies": {
+    "eslint": "^10.16.0",
+    "jest": "^30.5.2",
+    "prettier": "^3.10.1",
+    "supertest": "^7.3.2"
+  }
+}

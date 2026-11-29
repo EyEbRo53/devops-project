@@ -1,3 +1,19 @@
 WORK_DIVISION.md
 DevOps Project.docx
 WORKFLOW.md
+.env
+node_modules/
+coverage/
+
+# AI assistant files
+AGENTS.md
+CLAUDE.md
+CLAUDE.local.md
+.claude/
+.cursor/
+.cursorrules
+.github/copilot-instructions.md
+.aider*
+.codex/
+.gemini/
+GEMINI.md
