@@ -1,3 +1,7 @@
 WORK_DIVISION.md
 DevOps Project.docx
 WORKFLOW.md
+.env
+node_modules/
+coverage/
+
