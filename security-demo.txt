@@ -1,0 +1,2 @@
+Synthetic scanner fixture, generated offline and never issued by GitHub.
+example_token=ghp_5b01a747d7754920a5dab8517c14e763Ab9X
