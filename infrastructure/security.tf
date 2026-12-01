@@ -16,11 +16,22 @@ resource "aws_security_group" "application" {
 
 resource "aws_vpc_security_group_ingress_rule" "public_http" {
   security_group_id = aws_security_group.alb.id
-  description       = "Public HTTP to the ALB"
+  description       = "Redirect public HTTP to HTTPS"
   cidr_ipv4         = "0.0.0.0/0"
   ip_protocol       = "tcp"
   from_port         = 80
   to_port           = 80
+}
+
+resource "aws_vpc_security_group_ingress_rule" "public_https" {
+  count = var.enable_application ? 1 : 0
+
+  security_group_id = aws_security_group.alb.id
+  description       = "Public HTTPS to the ALB"
+  cidr_ipv4         = "0.0.0.0/0"
+  ip_protocol       = "tcp"
+  from_port         = 443
+  to_port           = 443
 }
 
 resource "aws_vpc_security_group_ingress_rule" "frontend" {

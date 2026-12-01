@@ -305,7 +305,8 @@ instances will run only in private subnets. S3 and DynamoDB gateway endpoints
 on both private route tables avoid NAT processing for those services. They do
 not provide internet access for package downloads, GitHub, SSM or ECR APIs.
 
-Security groups allow public TCP 80 to the future ALB, then only ALB-to-instance
+Security groups allow public TCP 443 to the ALB and TCP 80 for HTTPS redirects,
+then only ALB-to-instance
 TCP 8080 and 3000 for frontend/backend traffic and health checks. Instances
 can make outbound HTTPS connections on TCP 443. No inbound SSH is allowed.
 Instances use the VPC-provided DNS resolver. The ALB and instances themselves
@@ -320,8 +321,10 @@ The DynamoDB table is `url-mappings`, configurable through `table_name`, with
 on-demand billing and string partition key `shortCode`. `originalUrl` is stored
 per item by the application, not declared as a table key. AWS-owned encryption
 is the default. Deletion protection is enabled. The DynamoDB endpoint permits
-only `GetItem` and `PutItem` on this table; C5 will grant matching permissions
-to the EC2 role. An endpoint policy does not itself grant IAM permissions.
+only `GetItem` and `PutItem` on this table, with `aws:PrincipalArn` restricted
+to the application EC2 role. Gateway endpoints require `Principal = "*"`; the
+condition restricts which identity can use it. An endpoint policy does not
+itself grant IAM permissions.
 
 Budget settings are in ignored `terraform.tfvars`; the actual email is not
 committed. `monthly_budget_usd` defaults to USD 100, with account-wide actual
@@ -360,8 +363,8 @@ temporary AWS credentials, so workflows do not store AWS access keys.
 | `url-shortener-deploy` | Verify release images, create tagged project launch-template versions, update/refresh the named project ASG and store release metadata |
 | `url-shortener-ec2` | Pull project images, get/put URL mappings, connect the SSM agent and publish the agreed logs/metrics |
 
-Both GitHub roles require audience `sts.amazonaws.com` and the exact subject
-`repo:EyEbRo53/devops-project:ref:refs/heads/main`. Other repositories, pull
+The Terraform trust policies require audience `sts.amazonaws.com` and the exact subject
+`repo:laibulous/devops-project:ref:refs/heads/main`. Other repositories, pull
 request subjects and tag refs do not match. This covers manual rollback when
 the rollback workflow is run from `main`; image tags remain independent of
 the workflow branch. Do not add a GitHub Environment to these jobs without
@@ -405,6 +408,11 @@ AWS key is added. Any future secret needs its own scoped read permission.
 The EC2 policy uses AWS's [minimal Session Manager agent permissions](https://docs.aws.amazon.com/systems-manager/latest/userguide/getting-started-create-iam-instance-profile.html).
 It does not grant arbitrary Parameter Store reads or remote-command execution
 to deployment jobs. Human Session Manager access is separate from agent access.
+Registration is restricted to project-tagged EC2 instance ARNs in this account
+and region. `OpenDataChannel` is restricted to this account's regional session
+ARNs. The other three channel actions require `Resource = "*"` and are constrained
+to `aws_region`. See [SSM action scopes](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssm.html)
+and [channel action scopes](https://docs.aws.amazon.com/service-authorization/latest/reference/list_ssmmessages.html).
 Use a current SSM agent in C6 and verify connectivity on actual private instances.
 
 ### Coordination and later verification
@@ -457,7 +465,7 @@ CI_ROLE_ARN=arn:aws:iam::723695983829:role/url-shortener-ci
 DEPLOYMENT_ROLE_ARN=arn:aws:iam::723695983829:role/url-shortener-deploy
 ```
 
-Both OIDC roles accept only `EyEbRo53/devops-project` workflows running from
+The updated Terraform trust accepts only `laibulous/devops-project` workflows running from
 `main`, with audience `sts.amazonaws.com`. Jobs need `id-token: write` and
 `contents: read`; these values are not AWS key secrets. ASG/ALB identifiers
 will only exist after a funded live deployment. The deployment policy still
@@ -487,23 +495,61 @@ A post-bootstrap full-root plan verified the 16 existing resources were
 unchanged and reported `26 to add, 0 to change, 0 to destroy`. Those remaining
 resources are left unapplied until the first application deployment.
 
+## PR security fixes (prepared locally)
+
+The SonarCloud findings on PR #2 were traced to `terraform:S6304`, `S6270`,
+`S6258` and `S5332`. The code now scopes SSM registration and sessions,
+restricts the DynamoDB endpoint identity, enables private ALB/S3 access logs,
+and serves the application through HTTPS with an HTTP redirect.
+
+GitHub reports the repository is now `laibulous/devops-project`, so the default
+OIDC subject was updated to the current owner. These security and trust changes
+have not been applied to AWS. The previously provisioned roles keep their old
+trust until C applies a reviewed plan; B/D must use the updated trust before
+publishing from the transferred repository. No scanner exclusions, quality-gate
+settings or D-owned workflow files were changed. Hosted checks must run again
+on the pushed branch before the PR can be called green.
+
+Local verification passed: Terraform formatting/validation, five isolated mocked
+Terraform cases covering the security changes and invalid HTTPS inputs, bootstrap
+Bash syntax, ESLint, Prettier and all 16 Jest tests. No AWS apply was performed.
+
 ## C6 compute and load balancing
 
 `enable_application` defaults to `false`: no ALB, target groups, launch
 template, ASG or scaling policy is created at the initial image-publishing
 checkpoint. This does not make the C4 foundation free or authorize an apply.
-When enabled, C6 adds eight resources; minimum and initial desired ASG
+When enabled, C6 adds 25 resources including HTTPS and access-log storage; minimum and initial desired ASG
 capacity are both two, with a maximum of four across both private subnets.
 Keep the input enabled after provisioning; disabling it would plan deletion
-of those eight resources.
+of those application and logging resources, including saved log objects.
 
-The public HTTP ALB sends `/api/*` and `/r/*` to backend port 3000 and all
+The public HTTPS ALB sends `/api/*` and `/r/*` to backend port 3000 and all
 other requests to frontend port 8080. Target groups check `/api/health` and
 `/health` respectively, requiring HTTP 200. Initial ASG creation waits up to
 20 minutes for two healthy instances in both groups. ELB health checks replace
 unhealthy instances after a 600-second bootstrap grace period. CPU target
 tracking aims for 60%, with a 300-second warmup. Its automatically managed
 scaling alarms are separate from E's two application alarms.
+
+HTTP port 80 only redirects to HTTPS port 443. Before enabling the application,
+set `alb_certificate_arn` to an issued/imported ACM certificate in this account
+and region, and `application_domain_name` to a hostname covered by it. Point
+that hostname to `alb_dns_name` using a DNS CNAME or Route 53 alias record.
+`alb_url` uses the matching HTTPS hostname, and bootstrap sets `PUBLIC_BASE_URL`
+to the same URL. The AWS-generated ALB DNS name is a DNS target, not the
+certificate's hostname; using it directly causes TLS validation to fail.
+A certificate and matching domain have not yet been supplied.
+
+ALB access logs go to a private SSE-S3-encrypted, versioned S3 bucket. Its S3
+server-access logs go to a second private bucket to avoid recursive logging.
+Policies allow only the appropriate AWS log-delivery service and constrain
+its source. Public access and ACLs are blocked; bucket policies require HTTPS.
+Logs expire after 30 days, old versions after seven days. S3 storage and requests
+are metered when deployed; see [S3 pricing](https://aws.amazon.com/s3/pricing/).
+These two log buckets use `force_destroy = true` so a reviewed teardown removes
+their log objects too. Export grading evidence before destroying them. The
+Terraform state bucket remains separate and protected. See [ALB access logs](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/enable-access-logging.html).
 
 The launch template uses a pinned Amazon-owned, available Amazon Linux 2023
 x86_64 AMI. `deployment_ami_id` must match the AMI checked by the data source
@@ -544,8 +590,9 @@ Provisioning is staged so B can publish images before EC2 starts:
    scanning for an initial deployment.
 3. C selects and pins an AL2023 AMI in the chosen region. The public SSM
    parameter `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64`
-   supplies a candidate ID. Set `deployment_ami_id`, `initial_release_tag`
-   and `enable_application = true` in the ignored `terraform.tfvars`.
+   supplies a candidate ID. Set `deployment_ami_id`, `initial_release_tag`,
+   `alb_certificate_arn`, `application_domain_name` and `enable_application = true`
+   in the ignored `terraform.tfvars`. Configure DNS before the HTTPS smoke test.
 4. Review the remaining credit, expected cost and deployment duration, then a
    full-root plan before an approved apply. This creates the remaining network
    infrastructure and application. Both ECR image data sources

@@ -95,7 +95,7 @@ variable "monthly_budget_usd" {
 variable "github_repository" {
   description = "GitHub owner/repository allowed to assume the CI and deployment roles from main."
   type        = string
-  default     = "EyEbRo53/devops-project"
+  default     = "laibulous/devops-project"
 
   validation {
     condition     = can(regex("^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$", var.github_repository))
@@ -137,8 +137,30 @@ variable "enable_application" {
   default     = false
 
   validation {
-    condition     = !var.enable_application || (var.deployment_ami_id != null && var.initial_release_tag != null)
-    error_message = "Enabling the application requires deployment_ami_id and initial_release_tag."
+    condition     = !var.enable_application || (var.deployment_ami_id != null && var.initial_release_tag != null && var.alb_certificate_arn != null && var.application_domain_name != null)
+    error_message = "Enabling the application requires deployment_ami_id, initial_release_tag, alb_certificate_arn and application_domain_name."
+  }
+}
+
+variable "alb_certificate_arn" {
+  description = "Issued/imported ACM certificate in this account and region for the ALB HTTPS listener."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.alb_certificate_arn == null ? true : can(regex("^arn:aws:acm:${var.aws_region}:${var.aws_account_id}:certificate/[0-9a-f-]{36}$", var.alb_certificate_arn))
+    error_message = "Use an ACM certificate ARN from aws_account_id in aws_region."
+  }
+}
+
+variable "application_domain_name" {
+  description = "DNS name covered by the ACM certificate; point this name to alb_dns_name before smoke tests."
+  type        = string
+  default     = null
+
+  validation {
+    condition     = var.application_domain_name == null ? true : (length(var.application_domain_name) <= 253 && can(regex("^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$", var.application_domain_name)))
+    error_message = "Use a lowercase DNS hostname, without a scheme, port or path."
   }
 }
 

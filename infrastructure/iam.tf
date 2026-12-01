@@ -244,16 +244,33 @@ resource "aws_iam_role_policy" "ec2" {
         Resource = aws_dynamodb_table.urls.arn
       },
       {
-        Sid    = "SessionManagerAgent"
+        Sid      = "RegisterProjectInstances"
+        Effect   = "Allow"
+        Action   = "ssm:UpdateInstanceInformation"
+        Resource = "arn:aws:ec2:${var.aws_region}:${var.aws_account_id}:instance/*"
+        Condition = {
+          StringEquals = { "aws:ResourceTag/Project" = var.project_name }
+        }
+      },
+      {
+        Sid    = "SessionManagerChannels"
         Effect = "Allow"
         Action = [
-          "ssm:UpdateInstanceInformation",
           "ssmmessages:CreateControlChannel",
           "ssmmessages:CreateDataChannel",
-          "ssmmessages:OpenControlChannel",
-          "ssmmessages:OpenDataChannel"
+          "ssmmessages:OpenControlChannel"
         ]
+        # These channel operations do not support resource-level permissions.
         Resource = "*"
+        Condition = {
+          StringEquals = { "aws:RequestedRegion" = var.aws_region }
+        }
+      },
+      {
+        Sid      = "OpenProjectSessionData"
+        Effect   = "Allow"
+        Action   = "ssmmessages:OpenDataChannel"
+        Resource = "arn:aws:ssm:${var.aws_region}:${var.aws_account_id}:session/*"
       },
       {
         Sid      = "PublishAgentMetrics"

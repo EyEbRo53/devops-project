@@ -91,7 +91,13 @@ output "cloudwatch_namespace" {
 }
 
 output "alb_url" {
-  value = var.enable_application ? "http://${aws_lb.application[0].dns_name}" : null
+  description = "Application HTTPS URL matching the certificate and DNS record."
+  value       = var.enable_application ? "https://${var.application_domain_name}" : null
+}
+
+output "alb_dns_name" {
+  description = "DNS target for application_domain_name; do not use this AWS name as the HTTPS hostname."
+  value       = var.enable_application ? aws_lb.application[0].dns_name : null
 }
 
 output "alb_arn_suffix" {

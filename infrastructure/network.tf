@@ -158,6 +158,10 @@ resource "aws_vpc_endpoint" "dynamodb" {
       Principal = "*"
       Action    = ["dynamodb:GetItem", "dynamodb:PutItem"]
       Resource  = aws_dynamodb_table.urls.arn
+      # Gateway endpoints require Principal = "*"; restrict the actual role here.
+      Condition = {
+        ArnEquals = { "aws:PrincipalArn" = aws_iam_role.ec2.arn }
+      }
     }]
   })
 

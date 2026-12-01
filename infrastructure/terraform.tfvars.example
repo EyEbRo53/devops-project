@@ -12,12 +12,14 @@ table_name           = "url-mappings"
 budget_email       = "you@example.com"
 monthly_budget_usd = 100
 
-github_repository                 = "EyEbRo53/devops-project"
+github_repository                 = "laibulous/devops-project"
 existing_github_oidc_provider_arn = null
 cloudwatch_namespace              = "CWAgent"
 deployment_ami_id                 = null # Pin an Amazon Linux 2023 x86_64 AMI before C7.
 
 # Keep disabled until B publishes both scanned images and AWS provisioning is approved.
-enable_application  = false
-initial_release_tag = null # Same commit SHA or semantic version in both repositories.
-instance_type       = "t3.micro"
+enable_application      = false
+initial_release_tag     = null # Same commit SHA or semantic version in both repositories.
+alb_certificate_arn     = null # Issued/imported ACM certificate for a domain you control.
+application_domain_name = null # Matching hostname; point its DNS record to alb_dns_name.
+instance_type           = "t3.micro"

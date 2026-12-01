@@ -97,7 +97,7 @@ resource "aws_launch_template" "application" {
     environment_base64 = base64encode(join("\n", [
       "AWS_REGION=${var.aws_region}",
       "TABLE_NAME=${var.table_name}",
-      "PUBLIC_BASE_URL=",
+      "PUBLIC_BASE_URL=https://${var.application_domain_name}",
       ""
     ]))
   }))
@@ -154,6 +154,7 @@ resource "aws_autoscaling_group" "application" {
 
   depends_on = [
     aws_lb_listener.http,
+    aws_lb_listener.https,
     aws_lb_listener_rule.backend,
     aws_route.private_a_internet,
     aws_route.private_b_internet,
