@@ -5,7 +5,7 @@ COPY index.html style.css script.js ./
 
 # Stage 2: Nginx from the Alpine package repository, which gets security fixes quickly
 FROM alpine:3.24.4
-RUN apk add --no-cache nginx=1.30.8-r1 libcrypto3=3.5.9-r2 libssl3=3.5.9-r2
+RUN apk add --no-cache nginx=1.30.8-r1 libcrypto3=3.5.10-r0 libssl3=3.5.10-r0
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY --from=build /site /usr/share/nginx/html
 
