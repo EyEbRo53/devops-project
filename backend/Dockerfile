@@ -9,6 +9,8 @@ FROM node:22.23.5-alpine3.24
 ENV NODE_ENV=production
 WORKDIR /app
 
+RUN apk add --no-cache libcrypto3=3.5.9-r2 libssl3=3.5.9-r2
+
 # npm and yarn are not needed at runtime, so remove them to shrink the image
 # and reduce what the image scanner has to check.
 RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
