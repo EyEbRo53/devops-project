@@ -74,3 +74,37 @@ Only `docker-compose.yml` sets dummy AWS keys, and only DynamoDB Local accepts t
 ```bash
 docker compose -f docker-compose.prod.yml up -d
 ```
+
+## Continuous integration and security
+
+Every push and pull request starts `.github/workflows/ci.yml`. Each job depends on the previous stage. Open the first failed job in **Actions** for the file, dependency or image that needs attention.
+
+| Stage | Check |
+|---|---|
+| 1–4 | A push or PR triggers Gitleaks over Git history, then ESLint and Prettier check the application. |
+| 5–6 | Hadolint checks both Dockerfiles. ShellCheck checks each of Member B's deployment scripts when present. Jest runs the backend tests and uploads LCOV coverage. |
+| 7–8 | SonarQube Cloud reads Jest coverage and enforces its quality gate. Snyk scans locked backend dependencies, including development dependencies, and fails on High or Critical findings. |
+| 9–10 | Docker builds each service once. Trivy scans both saved image archives and fails on High or Critical findings, including unfixed issues. |
+
+Repository Actions secrets are `SONAR_TOKEN` and `SNYK_TOKEN`. The Sonar project and organization keys are in `sonar-project.properties`. Stages 1–10 require no repository variables or AWS credentials. Dependabot checks npm, GitHub Actions and both Dockerfiles weekly. Report vulnerabilities as described in [SECURITY.md](SECURITY.md).
+
+The existing protection rule for `main` requires an up-to-date PR, one approving review and all 12 CI job checks. New commits dismiss stale approvals. The rule applies to administrators and blocks force pushes and deletion.
+
+### Image handoff to Member B
+
+Add stage 11 to the same workflow with `needs: trivy` for successful pushes to `main`. Download the two artifacts from that workflow run and use `docker load --input` on each archive before tagging for immutable ECR repositories. Both tags use the full workflow commit SHA.
+
+| Artifact | Archive | Loaded image |
+|---|---|---|
+| `frontend-image-<sha>` | `frontend.tar` | `url-shortener-frontend:<sha>` |
+| `backend-image-<sha>` | `backend.tar` | `url-shortener-backend:<sha>` |
+
+Member C supplies the AWS region, ECR repository URLs and OIDC role ARNs. Member B configures the publishing and deployment jobs with the appropriate OIDC permissions and adds the release version tags.
+
+### Verification evidence
+
+- **Passing pipeline.** The [main workflow run](https://github.com/laibulous/devops-project/actions/runs/46725274228) passed all 12 jobs after PR #10 merged. ShellCheck reported that the deployment scripts were absent. [Workflow screenshot](docs/evidence/D-ci-security/01-passing-ci.png)
+- **Tests and quality.** Jest passed and produced coverage. Sonar consumed the report and returned a passing quality gate. [Jest results](docs/evidence/D-ci-security/02-jest.png) · [Sonar job](docs/evidence/D-ci-security/03-sonar.png) · [Sonar dashboard](docs/evidence/D-ci-security/03-sonar-dashboard.png)
+- **Dependency and container scans.** Snyk passed the locked dependency tree. Both saved image archives passed Trivy’s High/Critical threshold. [Snyk result](docs/evidence/D-ci-security/04-snyk.png) · [Trivy results](docs/evidence/D-ci-security/05-trivy.png)
+- **Blocked merge.** Gitleaks detected an offline synthetic fixture on [demo PR #11](https://github.com/laibulous/devops-project/pull/11). The later jobs were skipped and GitHub reported the open PR as blocked. [Scanner output](docs/evidence/D-ci-security/06-gitleaks-failure.png) · [PR page](docs/evidence/D-ci-security/07-github-pr.png) · [Merge state](docs/evidence/D-ci-security/07-blocked-pr.png)
+- **Repository controls.** GitHub reported one required review and 12 required Actions checks on `main`. Dependabot is configured for weekly checks across three ecosystems. [Protection settings](docs/evidence/D-ci-security/08-branch-protection.png) · [Dependabot configuration](docs/evidence/D-ci-security/09-github-dependabot.png)

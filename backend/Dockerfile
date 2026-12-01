@@ -11,7 +11,8 @@ WORKDIR /app
 
 # npm and yarn are not needed at runtime, so remove them to shrink the image
 # and reduce what the image scanner has to check.
-RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
+RUN apk add --no-cache libcrypto3=3.5.10-r0 libssl3=3.5.10-r0 \
+    && rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx \
     /usr/local/bin/corepack /opt/yarn* /usr/local/bin/yarn /usr/local/bin/yarnpkg
 
 COPY --from=build /app/node_modules ./node_modules
