@@ -75,6 +75,51 @@ Only `docker-compose.yml` sets dummy AWS keys, and only DynamoDB Local accepts t
 docker compose -f docker-compose.prod.yml up -d
 ```
 
+## Member B — Continuous delivery and rollback
+
+After all ten CI checks pass on a push to `main`, two more jobs in `.github/workflows/ci.yml` run without any manual step:
+
+| Stage | Job | What it does |
+|---|---|---|
+| 11 | Publish images to ECR | Loads the exact images that Trivy scanned and pushes them to the immutable ECR repositories with two tags: the full commit SHA and a version `1.0.<run number>`. A tag that already exists is skipped, never overwritten. |
+| 12 | Deploy to production | Runs `scripts/deploy.sh <commit SHA>`. |
+
+Both jobs sign in to AWS through GitHub OIDC; there are no AWS keys in GitHub. Only one deployment or rollback runs at a time.
+
+### Deployment script
+
+`scripts/deploy.sh <release-tag>` deploys the same tag for both images:
+
+1. Checks that both images exist in ECR.
+2. Reads the last working release from SSM parameter `/url-shortener/deployment/current-release`. Before the first deployment, it uses the release the ASG is already running.
+3. Copies the active launch template version, changing only `RELEASE_TAG`, and points the ASG at the new version.
+4. Starts a rolling instance refresh (minimum 100% healthy, so there is no downtime) and waits for it and for both target groups to be healthy.
+5. Runs `scripts/smoke-test.sh` against the live URL and saves the release as the last working release.
+
+If step 3, 4 or 5 fails, the script deploys the last working release again and exits with an error.
+
+`scripts/smoke-test.sh <base-url>` checks `/health` and `/api/health`, shortens a test URL and confirms that the short link returns a `302` to it. It exits non-zero on any failure. It also works locally:
+
+```bash
+scripts/smoke-test.sh http://localhost:8080
+```
+
+### Manual rollback
+
+Run **Actions → Rollback → Run workflow** on `main` and enter a previous release tag (a commit SHA or a version such as `1.0.42`). It runs the same `deploy.sh`, so it gets the same health checks, smoke test and automatic recovery.
+
+### Repository variables
+
+Set these under **Settings → Secrets and variables → Actions → Variables**. They are identifiers, not secrets.
+
+| Variable | Value |
+|---|---|
+| `AWS_REGION` | Terraform output `aws_region` |
+| `AWS_CI_ROLE_ARN` | Terraform output `ci_role_arn` |
+| `AWS_DEPLOY_ROLE_ARN` | Terraform output `deployment_role_arn` |
+| `ASG_NAME` | Terraform output `autoscaling_group_name` |
+| `APP_URL` | Terraform output `alb_url` |
+
 ## Continuous integration and security
 
 Every push and pull request starts `.github/workflows/ci.yml`. Each job depends on the previous stage. Open the first failed job in **Actions** for the file, dependency or image that needs attention.
