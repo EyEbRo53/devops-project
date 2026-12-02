@@ -1,0 +1,35 @@
+{
+  "verified_at_utc": "2026-12-02T15:40:07.873890+00:00",
+  "region": "ap-southeast-2",
+  "workflow_run": "https://github.com/laibulous/devops-project/actions/runs/46912478043",
+  "release": "991002be96531c0f02119538e71a2b04f98fa42a",
+  "source": "AWS ECR DescribeImages after the successful GitHub OIDC publishing job",
+  "images": {
+    "url-shortener-frontend": {
+      "registryId": "723695983829",
+      "repositoryName": "url-shortener-frontend",
+      "imageDigest": "sha256:83cb273d6a5fe663ec059fd921f40e6261b86510473713e75f53c6e7587303d0",
+      "imageTags": [
+        "1.0.39",
+        "991002be96531c0f02119538e71a2b04f98fa42a"
+      ],
+      "imageSizeInBytes": 7231955,
+      "imagePushedAt": "2026-12-02T20:39:18.655000+05:00",
+      "imageManifestMediaType": "application/vnd.oci.image.index.v1+json",
+      "imageStatus": "ACTIVE"
+    },
+    "url-shortener-backend": {
+      "registryId": "723695983829",
+      "repositoryName": "url-shortener-backend",
+      "imageDigest": "sha256:cc1c277e217fa6aefccfb3130f5cec8febab856989a56dd1ee2781ac3948469f",
+      "imageTags": [
+        "1.0.39",
+        "991002be96531c0f02119538e71a2b04f98fa42a"
+      ],
+      "imageSizeInBytes": 66003393,
+      "imagePushedAt": "2026-12-02T20:39:30.968000+05:00",
+      "imageManifestMediaType": "application/vnd.oci.image.index.v1+json",
+      "imageStatus": "ACTIVE"
+    }
+  }
+}

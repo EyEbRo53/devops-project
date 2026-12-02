@@ -1,0 +1,5 @@
+Checking frontend health: https://hassan-devops-url.makes.fyi/health
+Checking backend health: https://hassan-devops-url.makes.fyi/api/health
+Shortening https://example.com/smoke-test/1796227709
+Following short link: https://hassan-devops-url.makes.fyi/r/6cB9S9E
+Smoke test passed

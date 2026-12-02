@@ -8,6 +8,12 @@ resource "aws_iam_openid_connect_provider" "github" {
 locals {
   # The provider ARN is predictable; this also supports reusing a shared provider.
   github_oidc_provider_arn = var.existing_github_oidc_provider_arn != null ? var.existing_github_oidc_provider_arn : "arn:aws:iam::${var.aws_account_id}:oidc-provider/token.actions.githubusercontent.com"
+  # GitHub's immutable subject binds the trust to the owner and repository IDs.
+  github_oidc_subject = format(
+    "repo:%s@%s/%s@%s:ref:refs/heads/main",
+    split("/", var.github_repository)[0], var.github_owner_id,
+    split("/", var.github_repository)[1], var.github_repository_id
+  )
 }
 
 data "aws_iam_policy_document" "github_trust" {
@@ -28,7 +34,7 @@ data "aws_iam_policy_document" "github_trust" {
     condition {
       test     = "StringEquals"
       variable = "token.actions.githubusercontent.com:sub"
-      values   = ["repo:${var.github_repository}:ref:refs/heads/main"]
+      values   = [local.github_oidc_subject]
     }
   }
 }

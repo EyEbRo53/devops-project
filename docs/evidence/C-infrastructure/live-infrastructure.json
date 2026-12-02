@@ -1,0 +1,1016 @@
+{
+  "verified_at_utc": "2026-12-02T16:07:30.239374+00:00",
+  "source": "Live AWS CLI describe/get operations; assertions require two AZs, private IPs, healthy targets and SSM connectivity",
+  "account_id": "723695983829",
+  "region": "ap-southeast-2",
+  "application_url": "https://hassan-devops-url.makes.fyi",
+  "asg": {
+    "AutoScalingGroupName": "url-shortener-asg",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:ap-southeast-2:723695983829:autoScalingGroup:7c738867-bc20-4b85-9f16-af002a28b6cb:autoScalingGroupName/url-shortener-asg",
+    "LaunchTemplate": {
+      "LaunchTemplateId": "lt-0f62cd5165ac0d404",
+      "LaunchTemplateName": "url-shortener-218f9447782e2a46c900b41bdc",
+      "Version": "1"
+    },
+    "MinSize": 2,
+    "MaxSize": 4,
+    "DesiredCapacity": 2,
+    "DefaultCooldown": 300,
+    "AvailabilityZones": [
+      "ap-southeast-2b",
+      "ap-southeast-2a"
+    ],
+    "AvailabilityZoneIds": [
+      "apse2-az3",
+      "apse2-az1"
+    ],
+    "LoadBalancerNames": [],
+    "TargetGroupARNs": [
+      "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-backend/17aa4601195f181a",
+      "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-frontend/7fce7a3ec24707c8"
+    ],
+    "HealthCheckType": "ELB",
+    "HealthCheckGracePeriod": 600,
+    "Instances": [
+      {
+        "InstanceId": "i-016d4d8ac04fcb9ed",
+        "InstanceType": "t3.micro",
+        "AvailabilityZone": "ap-southeast-2a",
+        "AvailabilityZoneId": "apse2-az1",
+        "LifecycleState": "InService",
+        "HealthStatus": "Healthy",
+        "LaunchTemplate": {
+          "LaunchTemplateId": "lt-0f62cd5165ac0d404",
+          "LaunchTemplateName": "url-shortener-218f9447782e2a46c900b41bdc",
+          "Version": "1"
+        },
+        "ProtectedFromScaleIn": false
+      },
+      {
+        "InstanceId": "i-04b7dee98aec50f0d",
+        "InstanceType": "t3.micro",
+        "AvailabilityZone": "ap-southeast-2b",
+        "AvailabilityZoneId": "apse2-az3",
+        "LifecycleState": "InService",
+        "HealthStatus": "Healthy",
+        "LaunchTemplate": {
+          "LaunchTemplateId": "lt-0f62cd5165ac0d404",
+          "LaunchTemplateName": "url-shortener-218f9447782e2a46c900b41bdc",
+          "Version": "1"
+        },
+        "ProtectedFromScaleIn": false
+      }
+    ],
+    "CreatedTime": "2026-12-02T15:59:37.470000+00:00",
+    "SuspendedProcesses": [],
+    "VPCZoneIdentifier": "subnet-0ac3ae8501df604c5,subnet-0736723d6fea042da",
+    "EnabledMetrics": [],
+    "Tags": [
+      {
+        "ResourceId": "url-shortener-asg",
+        "ResourceType": "auto-scaling-group",
+        "Key": "Project",
+        "Value": "url-shortener",
+        "PropagateAtLaunch": true
+      }
+    ],
+    "TerminationPolicies": [
+      "Default"
+    ],
+    "NewInstancesProtectedFromScaleIn": false,
+    "ServiceLinkedRoleARN": "arn:aws:iam::723695983829:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+    "DefaultInstanceWarmup": 300,
+    "TrafficSources": [
+      {
+        "Identifier": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-backend/17aa4601195f181a",
+        "Type": "elbv2"
+      },
+      {
+        "Identifier": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-frontend/7fce7a3ec24707c8",
+        "Type": "elbv2"
+      }
+    ],
+    "AvailabilityZoneDistribution": {
+      "CapacityDistributionStrategy": "balanced-best-effort"
+    },
+    "CapacityReservationSpecification": {
+      "CapacityReservationPreference": "default"
+    },
+    "InstanceLifecyclePolicy": {
+      "RetentionTriggers": {
+        "TerminateHookAbandon": "terminate"
+      }
+    }
+  },
+  "instances": [
+    {
+      "id": "i-016d4d8ac04fcb9ed",
+      "zone": "ap-southeast-2a",
+      "subnet": "subnet-0736723d6fea042da",
+      "private_ip": "10.20.11.22",
+      "public_ip": null,
+      "state": "running",
+      "instance_type": "t3.micro",
+      "metadata_options": {
+        "State": "applied",
+        "HttpTokens": "required",
+        "HttpPutResponseHopLimit": 2,
+        "HttpEndpoint": "enabled",
+        "HttpProtocolIpv6": "disabled",
+        "InstanceMetadataTags": "disabled"
+      }
+    },
+    {
+      "id": "i-04b7dee98aec50f0d",
+      "zone": "ap-southeast-2b",
+      "subnet": "subnet-0ac3ae8501df604c5",
+      "private_ip": "10.20.12.157",
+      "public_ip": null,
+      "state": "running",
+      "instance_type": "t3.micro",
+      "metadata_options": {
+        "State": "applied",
+        "HttpTokens": "required",
+        "HttpPutResponseHopLimit": 2,
+        "HttpEndpoint": "enabled",
+        "HttpProtocolIpv6": "disabled",
+        "InstanceMetadataTags": "disabled"
+      }
+    }
+  ],
+  "load_balancer": {
+    "LoadBalancerArn": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:loadbalancer/app/url-shortener-alb/7d9072a063dfb0e9",
+    "DNSName": "url-shortener-alb-1281580137.ap-southeast-2.elb.amazonaws.com",
+    "CanonicalHostedZoneId": "Z1GM3OXH4ZPM65",
+    "CreatedTime": "2026-12-02T15:52:37.301000+00:00",
+    "LoadBalancerName": "url-shortener-alb",
+    "Scheme": "internet-facing",
+    "VpcId": "vpc-00ed27d29027c438f",
+    "State": {
+      "Code": "active"
+    },
+    "Type": "application",
+    "AvailabilityZones": [
+      {
+        "ZoneName": "ap-southeast-2b",
+        "SubnetId": "subnet-06e9fd3f4242a269b",
+        "LoadBalancerAddresses": []
+      },
+      {
+        "ZoneName": "ap-southeast-2a",
+        "SubnetId": "subnet-0bcdd603a317ee755",
+        "LoadBalancerAddresses": []
+      }
+    ],
+    "SecurityGroups": [
+      "sg-09bbbfc3dbbb8f5af"
+    ],
+    "IpAddressType": "ipv4",
+    "EnablePrefixForIpv6SourceNat": "off"
+  },
+  "listeners": [
+    {
+      "ListenerArn": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:listener/app/url-shortener-alb/7d9072a063dfb0e9/cd3fcda1d5c37b8b",
+      "LoadBalancerArn": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:loadbalancer/app/url-shortener-alb/7d9072a063dfb0e9",
+      "Port": 443,
+      "Protocol": "HTTPS",
+      "Certificates": [
+        {
+          "CertificateArn": "arn:aws:acm:ap-southeast-2:723695983829:certificate/953f3bda-0519-49f8-93e6-781a213cced8"
+        }
+      ],
+      "SslPolicy": "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09",
+      "DefaultActions": [
+        {
+          "Type": "forward",
+          "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-frontend/7fce7a3ec24707c8",
+          "Order": 1,
+          "ForwardConfig": {
+            "TargetGroups": [
+              {
+                "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-frontend/7fce7a3ec24707c8",
+                "Weight": 1
+              }
+            ],
+            "TargetGroupStickinessConfig": {
+              "Enabled": false
+            }
+          }
+        }
+      ],
+      "MutualAuthentication": {
+        "Mode": "off"
+      }
+    },
+    {
+      "ListenerArn": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:listener/app/url-shortener-alb/7d9072a063dfb0e9/d851eb975d381e73",
+      "LoadBalancerArn": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:loadbalancer/app/url-shortener-alb/7d9072a063dfb0e9",
+      "Port": 80,
+      "Protocol": "HTTP",
+      "DefaultActions": [
+        {
+          "Type": "redirect",
+          "Order": 1,
+          "RedirectConfig": {
+            "Protocol": "HTTPS",
+            "Port": "443",
+            "Host": "#{host}",
+            "Path": "/#{path}",
+            "Query": "#{query}",
+            "StatusCode": "HTTP_301"
+          }
+        }
+      ]
+    }
+  ],
+  "access_logs": [
+    {
+      "Key": "access_logs.s3.enabled",
+      "Value": "true"
+    },
+    {
+      "Key": "access_logs.s3.bucket",
+      "Value": "url-shortener-alb-logs-723695983829-ap-southeast-2"
+    },
+    {
+      "Key": "access_logs.s3.prefix",
+      "Value": "alb"
+    },
+    {
+      "Key": "health_check_logs.s3.enabled",
+      "Value": "false"
+    },
+    {
+      "Key": "health_check_logs.s3.bucket",
+      "Value": ""
+    },
+    {
+      "Key": "health_check_logs.s3.prefix",
+      "Value": ""
+    },
+    {
+      "Key": "idle_timeout.timeout_seconds",
+      "Value": "60"
+    },
+    {
+      "Key": "deletion_protection.enabled",
+      "Value": "false"
+    },
+    {
+      "Key": "routing.http2.enabled",
+      "Value": "true"
+    },
+    {
+      "Key": "routing.http.drop_invalid_header_fields.enabled",
+      "Value": "false"
+    },
+    {
+      "Key": "routing.http.xff_client_port.enabled",
+      "Value": "false"
+    },
+    {
+      "Key": "routing.http.preserve_host_header.enabled",
+      "Value": "false"
+    },
+    {
+      "Key": "routing.http.xff_header_processing.mode",
+      "Value": "append"
+    },
+    {
+      "Key": "load_balancing.cross_zone.enabled",
+      "Value": "true"
+    },
+    {
+      "Key": "routing.http.desync_mitigation_mode",
+      "Value": "defensive"
+    },
+    {
+      "Key": "client_keep_alive.seconds",
+      "Value": "3600"
+    },
+    {
+      "Key": "waf.fail_open.enabled",
+      "Value": "false"
+    },
+    {
+      "Key": "routing.http.x_amzn_tls_version_and_cipher_suite.enabled",
+      "Value": "false"
+    },
+    {
+      "Key": "routing.http.x_amzn_tls_kx.enabled",
+      "Value": "false"
+    },
+    {
+      "Key": "zonal_shift.config.enabled",
+      "Value": "false"
+    },
+    {
+      "Key": "connection_logs.s3.enabled",
+      "Value": "false"
+    },
+    {
+      "Key": "connection_logs.s3.bucket",
+      "Value": ""
+    },
+    {
+      "Key": "connection_logs.s3.prefix",
+      "Value": ""
+    }
+  ],
+  "target_groups": [
+    {
+      "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-backend/17aa4601195f181a",
+      "TargetGroupName": "url-shortener-backend",
+      "Protocol": "HTTP",
+      "Port": 3000,
+      "VpcId": "vpc-00ed27d29027c438f",
+      "HealthCheckProtocol": "HTTP",
+      "HealthCheckPort": "traffic-port",
+      "HealthCheckEnabled": true,
+      "HealthCheckIntervalSeconds": 15,
+      "HealthCheckTimeoutSeconds": 5,
+      "HealthyThresholdCount": 2,
+      "UnhealthyThresholdCount": 3,
+      "HealthCheckPath": "/api/health",
+      "Matcher": {
+        "HttpCode": "200"
+      },
+      "LoadBalancerArns": [
+        "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:loadbalancer/app/url-shortener-alb/7d9072a063dfb0e9"
+      ],
+      "TargetType": "instance",
+      "ProtocolVersion": "HTTP1",
+      "IpAddressType": "ipv4"
+    },
+    {
+      "TargetGroupArn": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-frontend/7fce7a3ec24707c8",
+      "TargetGroupName": "url-shortener-frontend",
+      "Protocol": "HTTP",
+      "Port": 8080,
+      "VpcId": "vpc-00ed27d29027c438f",
+      "HealthCheckProtocol": "HTTP",
+      "HealthCheckPort": "traffic-port",
+      "HealthCheckEnabled": true,
+      "HealthCheckIntervalSeconds": 15,
+      "HealthCheckTimeoutSeconds": 5,
+      "HealthyThresholdCount": 2,
+      "UnhealthyThresholdCount": 3,
+      "HealthCheckPath": "/health",
+      "Matcher": {
+        "HttpCode": "200"
+      },
+      "LoadBalancerArns": [
+        "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:loadbalancer/app/url-shortener-alb/7d9072a063dfb0e9"
+      ],
+      "TargetType": "instance",
+      "ProtocolVersion": "HTTP1",
+      "IpAddressType": "ipv4"
+    }
+  ],
+  "target_health": {
+    "url-shortener-backend": [
+      {
+        "Target": {
+          "Id": "i-016d4d8ac04fcb9ed",
+          "Port": 3000
+        },
+        "HealthCheckPort": "3000",
+        "TargetHealth": {
+          "State": "healthy"
+        },
+        "AdministrativeOverride": {
+          "State": "no_override",
+          "Reason": "AdministrativeOverride.NoOverride",
+          "Description": "No override is currently active on target"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-04b7dee98aec50f0d",
+          "Port": 3000
+        },
+        "HealthCheckPort": "3000",
+        "TargetHealth": {
+          "State": "healthy"
+        },
+        "AdministrativeOverride": {
+          "State": "no_override",
+          "Reason": "AdministrativeOverride.NoOverride",
+          "Description": "No override is currently active on target"
+        }
+      }
+    ],
+    "url-shortener-frontend": [
+      {
+        "Target": {
+          "Id": "i-016d4d8ac04fcb9ed",
+          "Port": 8080
+        },
+        "HealthCheckPort": "8080",
+        "TargetHealth": {
+          "State": "healthy"
+        },
+        "AdministrativeOverride": {
+          "State": "no_override",
+          "Reason": "AdministrativeOverride.NoOverride",
+          "Description": "No override is currently active on target"
+        }
+      },
+      {
+        "Target": {
+          "Id": "i-04b7dee98aec50f0d",
+          "Port": 8080
+        },
+        "HealthCheckPort": "8080",
+        "TargetHealth": {
+          "State": "healthy"
+        },
+        "AdministrativeOverride": {
+          "State": "no_override",
+          "Reason": "AdministrativeOverride.NoOverride",
+          "Description": "No override is currently active on target"
+        }
+      }
+    ]
+  },
+  "ssm": [
+    {
+      "InstanceId": "i-016d4d8ac04fcb9ed",
+      "PingStatus": "Online",
+      "LastPingDateTime": "2026-12-02T21:06:04.287000+05:00",
+      "AgentVersion": "3.3.5828.0",
+      "IsLatestVersion": true,
+      "PlatformType": "Linux",
+      "PlatformName": "Amazon Linux",
+      "PlatformVersion": "2023",
+      "ResourceType": "EC2Instance",
+      "IPAddress": "10.20.11.22",
+      "ComputerName": "ip-10-20-11-22.ap-southeast-2.compute.internal",
+      "SourceId": "i-016d4d8ac04fcb9ed",
+      "SourceType": "AWS::EC2::Instance"
+    },
+    {
+      "InstanceId": "i-04b7dee98aec50f0d",
+      "PingStatus": "Online",
+      "LastPingDateTime": "2026-12-02T21:07:09.456000+05:00",
+      "AgentVersion": "3.3.5828.0",
+      "IsLatestVersion": true,
+      "PlatformType": "Linux",
+      "PlatformName": "Amazon Linux",
+      "PlatformVersion": "2023",
+      "ResourceType": "EC2Instance",
+      "IPAddress": "10.20.12.157",
+      "ComputerName": "ip-10-20-12-157.ap-southeast-2.compute.internal",
+      "SourceId": "i-04b7dee98aec50f0d",
+      "SourceType": "AWS::EC2::Instance"
+    }
+  ],
+  "subnets": [
+    {
+      "AvailabilityZoneId": "apse2-az1",
+      "MapCustomerOwnedIpOnLaunch": false,
+      "OwnerId": "723695983829",
+      "AssignIpv6AddressOnCreation": false,
+      "Ipv6CidrBlockAssociationSet": [],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "url-shortener"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        },
+        {
+          "Key": "Name",
+          "Value": "url-shortener-public-a"
+        }
+      ],
+      "SubnetArn": "arn:aws:ec2:ap-southeast-2:723695983829:subnet/subnet-0bcdd603a317ee755",
+      "EnableDns64": false,
+      "Ipv6Native": false,
+      "PrivateDnsNameOptionsOnLaunch": {
+        "HostnameType": "ip-name",
+        "EnableResourceNameDnsARecord": false,
+        "EnableResourceNameDnsAAAARecord": false
+      },
+      "BlockPublicAccessStates": {
+        "InternetGatewayBlockMode": "off"
+      },
+      "SubnetId": "subnet-0bcdd603a317ee755",
+      "State": "available",
+      "VpcId": "vpc-00ed27d29027c438f",
+      "CidrBlock": "10.20.1.0/24",
+      "AvailableIpAddressCount": 249,
+      "AvailabilityZone": "ap-southeast-2a",
+      "DefaultForAz": false,
+      "MapPublicIpOnLaunch": false
+    },
+    {
+      "AvailabilityZoneId": "apse2-az3",
+      "MapCustomerOwnedIpOnLaunch": false,
+      "OwnerId": "723695983829",
+      "AssignIpv6AddressOnCreation": false,
+      "Ipv6CidrBlockAssociationSet": [],
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "url-shortener-private-b"
+        },
+        {
+          "Key": "Project",
+          "Value": "url-shortener"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        }
+      ],
+      "SubnetArn": "arn:aws:ec2:ap-southeast-2:723695983829:subnet/subnet-0ac3ae8501df604c5",
+      "EnableDns64": false,
+      "Ipv6Native": false,
+      "PrivateDnsNameOptionsOnLaunch": {
+        "HostnameType": "ip-name",
+        "EnableResourceNameDnsARecord": false,
+        "EnableResourceNameDnsAAAARecord": false
+      },
+      "BlockPublicAccessStates": {
+        "InternetGatewayBlockMode": "off"
+      },
+      "SubnetId": "subnet-0ac3ae8501df604c5",
+      "State": "available",
+      "VpcId": "vpc-00ed27d29027c438f",
+      "CidrBlock": "10.20.12.0/24",
+      "AvailableIpAddressCount": 250,
+      "AvailabilityZone": "ap-southeast-2b",
+      "DefaultForAz": false,
+      "MapPublicIpOnLaunch": false
+    },
+    {
+      "AvailabilityZoneId": "apse2-az3",
+      "MapCustomerOwnedIpOnLaunch": false,
+      "OwnerId": "723695983829",
+      "AssignIpv6AddressOnCreation": false,
+      "Ipv6CidrBlockAssociationSet": [],
+      "Tags": [
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        },
+        {
+          "Key": "Name",
+          "Value": "url-shortener-public-b"
+        },
+        {
+          "Key": "Project",
+          "Value": "url-shortener"
+        }
+      ],
+      "SubnetArn": "arn:aws:ec2:ap-southeast-2:723695983829:subnet/subnet-06e9fd3f4242a269b",
+      "EnableDns64": false,
+      "Ipv6Native": false,
+      "PrivateDnsNameOptionsOnLaunch": {
+        "HostnameType": "ip-name",
+        "EnableResourceNameDnsARecord": false,
+        "EnableResourceNameDnsAAAARecord": false
+      },
+      "BlockPublicAccessStates": {
+        "InternetGatewayBlockMode": "off"
+      },
+      "SubnetId": "subnet-06e9fd3f4242a269b",
+      "State": "available",
+      "VpcId": "vpc-00ed27d29027c438f",
+      "CidrBlock": "10.20.2.0/24",
+      "AvailableIpAddressCount": 249,
+      "AvailabilityZone": "ap-southeast-2b",
+      "DefaultForAz": false,
+      "MapPublicIpOnLaunch": false
+    },
+    {
+      "AvailabilityZoneId": "apse2-az1",
+      "MapCustomerOwnedIpOnLaunch": false,
+      "OwnerId": "723695983829",
+      "AssignIpv6AddressOnCreation": false,
+      "Ipv6CidrBlockAssociationSet": [],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "url-shortener"
+        },
+        {
+          "Key": "Name",
+          "Value": "url-shortener-private-a"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        }
+      ],
+      "SubnetArn": "arn:aws:ec2:ap-southeast-2:723695983829:subnet/subnet-0736723d6fea042da",
+      "EnableDns64": false,
+      "Ipv6Native": false,
+      "PrivateDnsNameOptionsOnLaunch": {
+        "HostnameType": "ip-name",
+        "EnableResourceNameDnsARecord": false,
+        "EnableResourceNameDnsAAAARecord": false
+      },
+      "BlockPublicAccessStates": {
+        "InternetGatewayBlockMode": "off"
+      },
+      "SubnetId": "subnet-0736723d6fea042da",
+      "State": "available",
+      "VpcId": "vpc-00ed27d29027c438f",
+      "CidrBlock": "10.20.11.0/24",
+      "AvailableIpAddressCount": 250,
+      "AvailabilityZone": "ap-southeast-2a",
+      "DefaultForAz": false,
+      "MapPublicIpOnLaunch": false
+    }
+  ],
+  "routes": [
+    {
+      "Associations": [
+        {
+          "Main": false,
+          "RouteTableAssociationId": "rtbassoc-08b1d6807d37cf188",
+          "RouteTableId": "rtb-0b46bb9b836beb90c",
+          "SubnetId": "subnet-0736723d6fea042da",
+          "AssociationState": {
+            "State": "associated"
+          }
+        }
+      ],
+      "PropagatingVgws": [],
+      "RouteTableId": "rtb-0b46bb9b836beb90c",
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.20.0.0/16",
+          "GatewayId": "local",
+          "Origin": "CreateRouteTable",
+          "State": "active"
+        },
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "NatGatewayId": "nat-0fe36f9cd0c729527",
+          "Origin": "CreateRoute",
+          "State": "active"
+        },
+        {
+          "DestinationPrefixListId": "pl-62a5400b",
+          "GatewayId": "vpce-065a04b8a36e1a374",
+          "Origin": "CreateRoute",
+          "State": "active"
+        },
+        {
+          "DestinationPrefixListId": "pl-6ca54005",
+          "GatewayId": "vpce-0755af7d26e506691",
+          "Origin": "CreateRoute",
+          "State": "active"
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "url-shortener-private-a"
+        },
+        {
+          "Key": "Project",
+          "Value": "url-shortener"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        }
+      ],
+      "VpcId": "vpc-00ed27d29027c438f",
+      "OwnerId": "723695983829"
+    },
+    {
+      "Associations": [
+        {
+          "Main": false,
+          "RouteTableAssociationId": "rtbassoc-0925b1f88507fbdba",
+          "RouteTableId": "rtb-0d9c666a08e559101",
+          "SubnetId": "subnet-0ac3ae8501df604c5",
+          "AssociationState": {
+            "State": "associated"
+          }
+        }
+      ],
+      "PropagatingVgws": [],
+      "RouteTableId": "rtb-0d9c666a08e559101",
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.20.0.0/16",
+          "GatewayId": "local",
+          "Origin": "CreateRouteTable",
+          "State": "active"
+        },
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "NatGatewayId": "nat-023517408e9c65d0e",
+          "Origin": "CreateRoute",
+          "State": "active"
+        },
+        {
+          "DestinationPrefixListId": "pl-62a5400b",
+          "GatewayId": "vpce-065a04b8a36e1a374",
+          "Origin": "CreateRoute",
+          "State": "active"
+        },
+        {
+          "DestinationPrefixListId": "pl-6ca54005",
+          "GatewayId": "vpce-0755af7d26e506691",
+          "Origin": "CreateRoute",
+          "State": "active"
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "url-shortener-private-b"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        },
+        {
+          "Key": "Project",
+          "Value": "url-shortener"
+        }
+      ],
+      "VpcId": "vpc-00ed27d29027c438f",
+      "OwnerId": "723695983829"
+    },
+    {
+      "Associations": [
+        {
+          "Main": true,
+          "RouteTableAssociationId": "rtbassoc-0838ffb866bd19307",
+          "RouteTableId": "rtb-09686b9a395b8feaa",
+          "AssociationState": {
+            "State": "associated"
+          }
+        }
+      ],
+      "PropagatingVgws": [],
+      "RouteTableId": "rtb-09686b9a395b8feaa",
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.20.0.0/16",
+          "GatewayId": "local",
+          "Origin": "CreateRouteTable",
+          "State": "active"
+        }
+      ],
+      "Tags": [],
+      "VpcId": "vpc-00ed27d29027c438f",
+      "OwnerId": "723695983829"
+    },
+    {
+      "Associations": [
+        {
+          "Main": false,
+          "RouteTableAssociationId": "rtbassoc-0c9d541cf5898a779",
+          "RouteTableId": "rtb-04518d9029db0b0e5",
+          "SubnetId": "subnet-0bcdd603a317ee755",
+          "AssociationState": {
+            "State": "associated"
+          }
+        },
+        {
+          "Main": false,
+          "RouteTableAssociationId": "rtbassoc-0988a27289e574b44",
+          "RouteTableId": "rtb-04518d9029db0b0e5",
+          "SubnetId": "subnet-06e9fd3f4242a269b",
+          "AssociationState": {
+            "State": "associated"
+          }
+        }
+      ],
+      "PropagatingVgws": [],
+      "RouteTableId": "rtb-04518d9029db0b0e5",
+      "Routes": [
+        {
+          "DestinationCidrBlock": "10.20.0.0/16",
+          "GatewayId": "local",
+          "Origin": "CreateRouteTable",
+          "State": "active"
+        },
+        {
+          "DestinationCidrBlock": "0.0.0.0/0",
+          "GatewayId": "igw-09094d71b50c81113",
+          "Origin": "CreateRoute",
+          "State": "active"
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        },
+        {
+          "Key": "Project",
+          "Value": "url-shortener"
+        },
+        {
+          "Key": "Name",
+          "Value": "url-shortener-public"
+        }
+      ],
+      "VpcId": "vpc-00ed27d29027c438f",
+      "OwnerId": "723695983829"
+    }
+  ],
+  "security_groups": [
+    {
+      "GroupId": "sg-0b7b60069a697d241",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "VpcId": "vpc-00ed27d29027c438f",
+      "SecurityGroupArn": "arn:aws:ec2:ap-southeast-2:723695983829:security-group/sg-0b7b60069a697d241",
+      "OwnerId": "723695983829",
+      "GroupName": "default",
+      "Description": "default VPC security group",
+      "IpPermissions": [
+        {
+          "IpProtocol": "-1",
+          "UserIdGroupPairs": [
+            {
+              "UserId": "723695983829",
+              "GroupId": "sg-0b7b60069a697d241"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-09bbbfc3dbbb8f5af",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 8080,
+          "ToPort": 8080,
+          "UserIdGroupPairs": [
+            {
+              "Description": "ALB to frontend instances",
+              "UserId": "723695983829",
+              "GroupId": "sg-033e849509992b29b"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 3000,
+          "ToPort": 3000,
+          "UserIdGroupPairs": [
+            {
+              "Description": "ALB to backend instances",
+              "UserId": "723695983829",
+              "GroupId": "sg-033e849509992b29b"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Project",
+          "Value": "url-shortener"
+        },
+        {
+          "Key": "Name",
+          "Value": "url-shortener-alb"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        }
+      ],
+      "VpcId": "vpc-00ed27d29027c438f",
+      "SecurityGroupArn": "arn:aws:ec2:ap-southeast-2:723695983829:security-group/sg-09bbbfc3dbbb8f5af",
+      "OwnerId": "723695983829",
+      "GroupName": "url-shortener-alb",
+      "Description": "Public HTTP entry point for the application load balancer",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 80,
+          "ToPort": 80,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "Redirect public HTTP to HTTPS",
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "Public HTTPS to the ALB",
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    },
+    {
+      "GroupId": "sg-033e849509992b29b",
+      "IpPermissionsEgress": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 443,
+          "ToPort": 443,
+          "UserIdGroupPairs": [],
+          "IpRanges": [
+            {
+              "Description": "AWS APIs, image downloads and package installation",
+              "CidrIp": "0.0.0.0/0"
+            }
+          ],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ],
+      "Tags": [
+        {
+          "Key": "Name",
+          "Value": "url-shortener-application"
+        },
+        {
+          "Key": "Project",
+          "Value": "url-shortener"
+        },
+        {
+          "Key": "ManagedBy",
+          "Value": "Terraform"
+        }
+      ],
+      "VpcId": "vpc-00ed27d29027c438f",
+      "SecurityGroupArn": "arn:aws:ec2:ap-southeast-2:723695983829:security-group/sg-033e849509992b29b",
+      "OwnerId": "723695983829",
+      "GroupName": "url-shortener-application",
+      "Description": "Private application instances; no inbound SSH",
+      "IpPermissions": [
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 8080,
+          "ToPort": 8080,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Frontend traffic and health checks from the ALB",
+              "UserId": "723695983829",
+              "GroupId": "sg-09bbbfc3dbbb8f5af"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        },
+        {
+          "IpProtocol": "tcp",
+          "FromPort": 3000,
+          "ToPort": 3000,
+          "UserIdGroupPairs": [
+            {
+              "Description": "Backend traffic and health checks from the ALB",
+              "UserId": "723695983829",
+              "GroupId": "sg-09bbbfc3dbbb8f5af"
+            }
+          ],
+          "IpRanges": [],
+          "Ipv6Ranges": [],
+          "PrefixListIds": []
+        }
+      ]
+    }
+  ]
+}

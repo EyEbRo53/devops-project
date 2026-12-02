@@ -1,7 +1,64 @@
 # Terraform infrastructure
 
-Member C owns infrastructure applies. Use one Terraform root in this folder;
-Member E will add `monitoring.tf` to the same root. C6 configuration is prepared.
+Member C owns infrastructure applies in this single Terraform root. The AWS
+application is deployed. Member E will add `monitoring.tf` to the same root.
+
+## Verified deployment — 2 December 2026
+
+Live application: **https://hassan-devops-url.makes.fyi**.
+
+The public HTTPS ALB serves release `1.0.39` / SHA
+`991002be96531c0f02119538e71a2b04f98fa42a`. Both target groups have two healthy
+instances across `ap-southeast-2a` and `ap-southeast-2b`, with private IPs only;
+both instances are online in SSM. The live smoke test passed frontend/backend
+health, URL shortening and the expected HTTP 302 redirect. Browser shortening
+also passed. Terraform provisioning and the final CPU-scaling-policy apply
+completed successfully.
+
+Both GitHub roles now trust the verified immutable owner/repository subject.
+All five workflow variables are configured. The exact CI-scanned images were
+[published successfully](https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143588150358)
+through OIDC. The
+[deployment job](https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613227402)
+also passed: numeric template version 2, successful rolling refresh and smoke
+test, with two healthy private instances restored after the rollout.
+The AMI `ami-07300d93018670078`, release tag and DNS inputs are pinned in the
+ignored local variables. No AWS keys are stored in GitHub or the repository.
+
+Evidence is in `../docs/evidence/C-infrastructure/`: live AWS describe results,
+OIDC trust, published image digests, smoke output and a browser screenshot.
+E's monitoring resources and demonstrations remain E's integration work.
+
+The initial ALB log-delivery permission error was corrected using AWS's
+account/region-scoped source ARN and a service-principal exception to the
+transport-context deny. Access logging remains enabled in the private encrypted
+buckets. On a new account, the ASG waiter tolerates failed activities while its
+AWS service role propagates, but still requires two healthy ELB instances within
+20 minutes. Existing healthy resources were preserved during reconciliation.
+
+### Managed hostname and HTTPS
+
+Set `manage_application_dns = true`, `application_domain_name` to the delegated
+hostname and leave `alb_certificate_arn = null`. Terraform creates a public zone,
+ACM certificate and validation CNAME, waits for issuance, then attaches the
+certificate to the HTTPS listener. An alias record routes the hostname to the
+ALB. The original existing-certificate path remains available with managed DNS
+disabled and `alb_certificate_arn` supplied.
+
+For a fresh hostname, first plan/apply only `aws_route53_zone.application`, then
+delegate the hostname to `terraform -chdir=infrastructure output -json application_name_servers` at
+its provider. This one-time DNS bootstrap avoids waiting for certificate
+validation before nameservers are known. After delegation, use a full-root
+plan/apply with application launch enabled. Keep the validation CNAME so ACM
+can renew the certificate automatically.
+
+The current AgentDomains name is a no-card trial ending **1 January 2027 at
+20:48 PKT**. Confirm the email sent to the project's budget contact. Keeping the
+name beyond the trial requires a provider subscription or migration to another
+hostname; no paid DNS subscription was started. The management key and provider
+records are private at `/home/hassan/.local/share/devops-project-dns/`, outside
+Git and Terraform. Never put that API key in GitHub variables or screenshots.
+See [provider account terms](https://docs.agentdomains.co/accounts).
 
 ## Current account status
 
@@ -13,8 +70,9 @@ verified as `AccountFullAccessRole`; this project uses AWS's newer sign-in flow.
 On 1 December 2026, Terraform created a fresh secure state bucket (five
 resources) and the publishing bootstrap (16 resources). The new states contain
 only resources from this account. No old-account state was migrated. ECR/IAM
-and the budget are ready; NAT gateways, EC2, ALB and the ASG remain unprovisioned
-until B/D publish the initial scanned images. See the handoff values below.
+and the budget were provisioned first. On 2 December, C completed the remaining
+networking, DNS/certificate, ALB, private instances and scaling policy. See the
+verified deployment and handoff values above/below.
 
 ## Previous account cleanup
 
@@ -66,6 +124,7 @@ Sources: [VPC pricing](https://aws.amazon.com/vpc/pricing/),
 ## Prerequisites and variables
 
 - Terraform 1.17.x and AWS CLI v2.
+- `curl` and `jq` for the local smoke-test script.
 - An authenticated IAM profile with the required infrastructure permissions.
 - AWS account `723695983829`, project Happy Path, region `ap-southeast-2`.
 - Never put AWS credentials in Terraform files or variable files.
@@ -364,13 +423,22 @@ temporary AWS credentials, so workflows do not store AWS access keys.
 | `url-shortener-ec2` | Pull project images, get/put URL mappings, connect the SSM agent and publish the agreed logs/metrics |
 
 The Terraform trust policies require audience `sts.amazonaws.com` and the exact subject
-`repo:laibulous/devops-project:ref:refs/heads/main`. Other repositories, pull
+`repo:laibulous@115396492/devops-project@1476892593:ref:refs/heads/main`.
+GitHub reports `use_immutable_subject = true` for this repository. The older
+name-only subject does not match its tokens. Other repositories, pull
 request subjects and tag refs do not match. This covers manual rollback when
 the rollback workflow is run from `main`; image tags remain independent of
 the workflow branch. Do not add a GitHub Environment to these jobs without
 reviewing its different OIDC subject and updating the trust policy.
 
-The repository is configurable through `github_repository`. No GitHub OIDC
+The repository is configurable through `github_repository`, `github_owner_id`
+and `github_repository_id`. Read the names and IDs with
+`gh api repos/laibulous/devops-project --jq '{name: .full_name, owner_id: .owner.id, repository_id: .id}'`.
+Verify the emitted format with
+`gh api repos/laibulous/devops-project/actions/oidc/customization/sub`.
+Update the owner ID on transfer; keep the numeric repository ID. See
+[GitHub's immutable subject documentation](https://docs.github.com/en/actions/reference/security/oidc#immutable-subject-claims).
+No GitHub OIDC
 provider was found during the read-only account check. The default creates
 one with GitHub's issuer and the STS audience. If a compatible provider already
 exists before provisioning, set `existing_github_oidc_provider_arn` instead;
@@ -465,6 +533,26 @@ CI_ROLE_ARN=arn:aws:iam::723695983829:role/url-shortener-ci
 DEPLOYMENT_ROLE_ARN=arn:aws:iam::723695983829:role/url-shortener-deploy
 ```
 
+These are handoff labels. B's implemented workflows read GitHub repository
+variables named `AWS_REGION`, **`AWS_CI_ROLE_ARN`**, **`AWS_DEPLOY_ROLE_ARN`**,
+`ASG_NAME` and `APP_URL`. Map `CI_ROLE_ARN` and `DEPLOYMENT_ROLE_ARN` above to
+those exact `AWS_*` names. The frontend/backend repository names are already
+used by B's scripts and workflow. C supplies `ASG_NAME` and `APP_URL` after
+application provisioning; B/D configure the repository variables.
+
+After applying the configuration, print the complete non-secret handoff with:
+
+```bash
+terraform -chdir=infrastructure output -json github_actions_variables
+```
+
+This output is added to state by the next apply; it is not available from the
+older bootstrap state. The ASG and application URL values remain null while
+`enable_application = false`. Never configure them as the literal string `null`.
+The first main-branch run can publish images before the ASG exists, but its
+deployment job cannot succeed until C has provisioned the application and B/D
+have set both variables. Once provisioned, rerun the failed deployment job.
+
 The updated Terraform trust accepts only `laibulous/devops-project` workflows running from
 `main`, with audience `sts.amazonaws.com`. Jobs need `id-token: write` and
 `contents: read`; these values are not AWS key secrets. ASG/ALB identifiers
@@ -491,11 +579,11 @@ preparing and testing their code locally.
 Image storage and S3 state remain metered; the existing resources do not
 establish a guaranteed zero-cost account.
 
-A post-bootstrap full-root plan verified the 16 existing resources were
+A historical post-bootstrap full-root plan verified the 16 existing resources were
 unchanged and reported `26 to add, 0 to change, 0 to destroy`. Those remaining
-resources are left unapplied until the first application deployment.
+resources were left unapplied until the first application deployment, now complete.
 
-## PR security fixes (prepared locally)
+## PR security fixes
 
 The SonarCloud findings on PR #2 were traced to `terraform:S6304`, `S6270`,
 `S6258` and `S5332`. The code now scopes SSM registration and sessions,
@@ -503,16 +591,16 @@ restricts the DynamoDB endpoint identity, enables private ALB/S3 access logs,
 and serves the application through HTTPS with an HTTP redirect.
 
 GitHub reports the repository is now `laibulous/devops-project`, so the default
-OIDC subject was updated to the current owner. These security and trust changes
-have not been applied to AWS. The previously provisioned roles keep their old
-trust until C applies a reviewed plan; B/D must use the updated trust before
-publishing from the transferred repository. No scanner exclusions, quality-gate
+OIDC subject was updated to the current owner. On 2 December, the two trust
+updates and the EC2/endpoint/logging/HTTPS security changes were applied and
+verified in AWS. No scanner exclusions, quality-gate
 settings or D-owned workflow files were changed. Hosted checks must run again
 on the pushed branch before the PR can be called green.
 
-Local verification passed: Terraform formatting/validation, five isolated mocked
+At the earlier preparation checkpoint, local verification passed: Terraform formatting/validation, five isolated mocked
 Terraform cases covering the security changes and invalid HTTPS inputs, bootstrap
-Bash syntax, ESLint, Prettier and all 16 Jest tests. No AWS apply was performed.
+Bash syntax, ESLint, Prettier and all 16 Jest tests. The live applies were completed
+later as recorded in the verified deployment section.
 
 ## C6 compute and load balancing
 
@@ -533,13 +621,14 @@ tracking aims for 60%, with a 300-second warmup. Its automatically managed
 scaling alarms are separate from E's two application alarms.
 
 HTTP port 80 only redirects to HTTPS port 443. Before enabling the application,
-set `alb_certificate_arn` to an issued/imported ACM certificate in this account
-and region, and `application_domain_name` to a hostname covered by it. Point
-that hostname to `alb_dns_name` using a DNS CNAME or Route 53 alias record.
+set `manage_application_dns = true` for a delegated hostname, or supply
+`alb_certificate_arn` from this account and region. Set `application_domain_name`
+to the matching hostname. Managed DNS creates its Route 53 alias automatically;
+otherwise point the hostname to `alb_dns_name` using a DNS CNAME or alias record.
 `alb_url` uses the matching HTTPS hostname, and bootstrap sets `PUBLIC_BASE_URL`
 to the same URL. The AWS-generated ALB DNS name is a DNS target, not the
 certificate's hostname; using it directly causes TLS validation to fail.
-A certificate and matching domain have not yet been supplied.
+The current hostname and certificate are managed by the DNS configuration above.
 
 ALB access logs go to a private SSE-S3-encrypted, versioned S3 bucket. Its S3
 server-access logs go to a second private bucket to avoid recursive logging.
@@ -578,21 +667,25 @@ and [ASG capacity and refresh settings](https://registry.terraform.io/providers/
 
 ### C7 integration checkpoint with B and D
 
-No initial production images or live application instances have been created.
-Provisioning is staged so B can publish images before EC2 starts:
+The initial image publication and application provisioning are complete for this
+account. For a rebuild, use this order so EC2 never starts before images exist:
 
 1. C provisions only the ECR/IAM publishing bootstrap described above, with `enable_application = false`.
-   This step is complete for this account; the verified ECR URLs, region and
+   This step is complete for this account, including the corrected immutable
+   OIDC trust and the three publishing/role GitHub variables; the ECR URLs, region and
    role ARNs are listed above for B/D.
 2. B/D publish the exact CI-scanned **linux/amd64** frontend and backend images
    under the same immutable commit SHA or semantic version tag. Confirm both
    exist in ECR and the required checks passed; do not use `latest` or bypass
-   scanning for an initial deployment.
+   scanning for an initial deployment. This step completed on 2 December for
+   release `1.0.39` / SHA `991002be96531c0f02119538e71a2b04f98fa42a`.
 3. C selects and pins an AL2023 AMI in the chosen region. The public SSM
    parameter `/aws/service/ami-amazon-linux-latest/al2023-ami-kernel-default-x86_64`
    supplies a candidate ID. Set `deployment_ami_id`, `initial_release_tag`,
-   `alb_certificate_arn`, `application_domain_name` and `enable_application = true`
-   in the ignored `terraform.tfvars`. Configure DNS before the HTTPS smoke test.
+   `application_domain_name`, `manage_application_dns = true` and
+   `enable_application = true` in the ignored `terraform.tfvars` (or use an
+   existing `alb_certificate_arn` with managed DNS disabled). Delegate DNS before
+   certificate validation and the HTTPS smoke test.
 4. Review the remaining credit, expected cost and deployment duration, then a
    full-root plan before an approved apply. This creates the remaining network
    infrastructure and application. Both ECR image data sources
@@ -604,12 +697,37 @@ Provisioning is staged so B can publish images before EC2 starts:
    `alb_url`. Share `launch_template_id`, `autoscaling_group_name` and both
    target group ARNs with B; E also gets `alb_arn_suffix` for metrics.
 
+After apply and DNS setup, run these read-only checks with the project profile:
+
+```bash
+export AWS_PROFILE=devops-project-new
+export AWS_DEFAULT_REGION=ap-southeast-2
+aws iam get-role --role-name url-shortener-ci --query 'Role.AssumeRolePolicyDocument'
+aws iam get-role --role-name url-shortener-deploy --query 'Role.AssumeRolePolicyDocument'
+aws autoscaling describe-auto-scaling-groups --auto-scaling-group-names url-shortener-asg
+aws ec2 describe-instances --filters Name=tag:Project,Values=url-shortener Name=instance-state-name,Values=running --query 'Reservations[].Instances[].{ID:InstanceId,AZ:Placement.AvailabilityZone,Subnet:SubnetId,PublicIP:PublicIpAddress,Metadata:MetadataOptions}'
+aws ssm describe-instance-information --query 'InstanceInformationList[].{ID:InstanceId,Status:PingStatus}'
+aws elbv2 describe-target-health --target-group-arn "$(terraform -chdir=infrastructure output -raw frontend_target_group_arn)"
+aws elbv2 describe-target-health --target-group-arn "$(terraform -chdir=infrastructure output -raw backend_target_group_arn)"
+scripts/smoke-test.sh "$(terraform -chdir=infrastructure output -raw alb_url)"
+```
+
+Confirm two healthy targets in each group, instances in separate AZs without
+public IPs, and both instances online in SSM. Save sanitized screenshots in
+`docs/evidence/C-infrastructure/` for the topology, OIDC trust, private instances,
+ALB/ASG, target health and working HTTPS application. These checks and screenshots
+were captured on 2 December. The raw AWS responses, live smoke output and browser
+screenshot are saved there; the verification image is labeled as a rendering of
+recorded CLI results, not an AWS Console screenshot. Both instances independently
+returned the same DynamoDB mapping in the SSM probes in `shared-data.json`.
+
 ### Terraform and deployment ownership
 
 C owns networking, IAM, the launch-template infrastructure settings, target
 groups, ASG minimum/maximum and scaling policy. B owns release-specific launch
-template versions and the ASG's active **numeric** version. Target tracking
-owns desired capacity. Terraform ignores launch-template `user_data`, ASG
+template versions, their descriptions and the ASG's active **numeric** version.
+Target tracking owns desired capacity. Terraform ignores launch-template
+`user_data` and `description`, ASG
 `launch_template[0].version` and `desired_capacity` after creation, so a later
 apply does not reset a release or scale-out event.
 
@@ -632,25 +750,40 @@ new version based on the active release. Infrastructure changes such as an
 AMI update can create a template version, but do not automatically select it
 in the ASG; C and B must merge the current release and roll that version out.
 Never assume the highest template version is the working release: it may
-belong to a failed deployment. No B scripts or workflows are implemented here.
+belong to a failed deployment. B's scripts and workflows are under
+`scripts/` and `.github/workflows/`; the first live deployment and rolling refresh
+passed. `deployment-verification.json` records the final release and workflow result.
 
 E's agent configuration, log forwarding, dashboard and alarms remain the C8
 integration checkpoint. C6 does not install a placeholder monitoring config
 or claim centralized logs/memory metrics are working.
 
-At the C6 preparation checkpoint, checks passed for formatting, provider validation, production Compose config,
+At the historical C6 preparation checkpoint, checks passed for formatting, provider validation, production Compose config,
 rendered bootstrap Bash syntax, exact Compose embedding and the 16-KiB user-data
 limit. The default local-state plan reported `42 to add, 0 to change, 0 to destroy`
 with application launch disabled. Six isolated mocked Terraform checks passed
 for the disabled gate, missing inputs, forbidden/unsafe tags, enabled instance
 and health settings, and preservation of release user data. Mocked actions
 created no AWS resources. Live package installation, ECR pulls, SSM, rolling
-refresh and ALB health remain unverified until C7. No apply was run.
+refresh and ALB health were subsequently verified during the completed C7 deployment.
+
+On 2 December 2026, local formatting and provider validation passed again after
+adding the workflow handoff output. Ten isolated mocked Terraform cases passed
+for the publishing gate, missing launch inputs, mutable/unsafe release tags,
+enabled HTTPS/private-instance/health settings, preservation of release user
+data, exact immutable OIDC subject, rejection of a wildcard owner ID, managed DNS
+input validation, managed-certificate launch and safe service log delivery.
+The rendered bootstrap passed Bash syntax, matched production Compose
+exactly and measured 3,853 bytes against EC2's 16-KiB limit. After renewing the
+expired session, the live plans and account checks above succeeded, and the
+approved OIDC repair and full application provisioning were applied. A final
+full-root plan reported no changes. Temporary test fixtures were kept outside
+the repository and used a local backend with a mocked AWS provider.
 
 ## Cleanup
 
-The old-account cleanup is complete as recorded above. For a future funded deployment,
-keep the deployment running until grading finishes. Application teardown will
+The old-account cleanup is complete as recorded above. Keep the current live
+deployment running until grading finishes. Application teardown will
 use an explicitly approved `terraform destroy` from this folder. Keep the
 state bucket while destroying application resources. The bootstrap bucket is
 protected by `prevent_destroy`; deleting it, all state versions and bootstrap

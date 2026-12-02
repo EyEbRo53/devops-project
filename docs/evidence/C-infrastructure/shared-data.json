@@ -1,0 +1,18 @@
+{
+  "verified_at_utc": "2026-12-02T16:15:23.121938+00:00",
+  "source": "Read-only AWS-RunShellScript local HTTP probes through SSM on each private instance",
+  "short_code": "6cB9S9E",
+  "expected_destination": "https://example.com/smoke-test/1796227709",
+  "results": [
+    {
+      "instance_id": "i-04b7dee98aec50f0d",
+      "status": "Success",
+      "output": "ok\n{\"status\":\"ok\"}302 https://example.com/smoke-test/1796227709"
+    },
+    {
+      "instance_id": "i-016d4d8ac04fcb9ed",
+      "status": "Success",
+      "output": "ok\n{\"status\":\"ok\"}302 https://example.com/smoke-test/1796227709"
+    }
+  ]
+}

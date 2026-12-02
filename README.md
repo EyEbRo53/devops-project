@@ -75,6 +75,23 @@ Only `docker-compose.yml` sets dummy AWS keys, and only DynamoDB Local accepts t
 docker compose -f docker-compose.prod.yml up -d
 ```
 
+## Member C — AWS infrastructure
+
+Live application: **https://hassan-devops-url.makes.fyi**.
+
+Terraform in `infrastructure/` manages the two-AZ VPC, private EC2 instances,
+HTTPS ALB, ASG (minimum two, maximum four), CPU scaling, immutable ECR repositories,
+shared DynamoDB, OIDC/IAM, budget, secure state, DNS and ACM certificate.
+Instances have no public IP or inbound SSH; administration uses SSM. The ALB
+routes `/api/*` and `/r/*` to the backend and other requests to the frontend.
+
+Both target groups were verified with two healthy instances, and live health,
+shortening and redirect tests passed. See [C's evidence](docs/evidence/C-infrastructure/)
+and [Terraform setup, rebuild and cleanup instructions](infrastructure/README.md).
+The trial hostname expires on **1 January 2027** unless renewed or replaced;
+confirm the provider email sent to the project contact. Keep the AWS stack
+running until grading finishes, then use the documented Terraform teardown.
+
 ## Member B — Continuous delivery and rollback
 
 After all ten CI checks pass on a push to `main`, two more jobs in `.github/workflows/ci.yml` run without any manual step:

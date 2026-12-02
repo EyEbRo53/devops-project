@@ -1,0 +1,183 @@
+{
+  "verified_at_utc": "2026-12-02T16:23:04.054595+00:00",
+  "source": "Live read-only AWS CLI API responses",
+  "ecr": [
+    {
+      "repositoryArn": "arn:aws:ecr:ap-southeast-2:723695983829:repository/url-shortener-frontend",
+      "registryId": "723695983829",
+      "repositoryName": "url-shortener-frontend",
+      "repositoryUri": "723695983829.dkr.ecr.ap-southeast-2.amazonaws.com/url-shortener-frontend",
+      "createdAt": "2026-12-01T00:07:06.084000+05:00",
+      "imageTagMutability": "IMMUTABLE",
+      "imageScanningConfiguration": {
+        "scanOnPush": true
+      },
+      "encryptionConfiguration": {
+        "encryptionType": "AES256"
+      }
+    },
+    {
+      "repositoryArn": "arn:aws:ecr:ap-southeast-2:723695983829:repository/url-shortener-backend",
+      "registryId": "723695983829",
+      "repositoryName": "url-shortener-backend",
+      "repositoryUri": "723695983829.dkr.ecr.ap-southeast-2.amazonaws.com/url-shortener-backend",
+      "createdAt": "2026-12-01T00:07:05.989000+05:00",
+      "imageTagMutability": "IMMUTABLE",
+      "imageScanningConfiguration": {
+        "scanOnPush": true
+      },
+      "encryptionConfiguration": {
+        "encryptionType": "AES256"
+      }
+    }
+  ],
+  "state_bucket": {
+    "name": "devops-project-tfstate-723695983829-ap-southeast-2",
+    "public_access_block": {
+      "BlockPublicAcls": true,
+      "IgnorePublicAcls": true,
+      "BlockPublicPolicy": true,
+      "RestrictPublicBuckets": true
+    },
+    "versioning": {
+      "Status": "Enabled"
+    },
+    "encryption": {
+      "ServerSideEncryptionConfiguration": {
+        "Rules": [
+          {
+            "ApplyServerSideEncryptionByDefault": {
+              "SSEAlgorithm": "AES256"
+            },
+            "BucketKeyEnabled": false,
+            "BlockedEncryptionTypes": {
+              "EncryptionType": [
+                "SSE-C"
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  "certificate": {
+    "CertificateArn": "arn:aws:acm:ap-southeast-2:723695983829:certificate/953f3bda-0519-49f8-93e6-781a213cced8",
+    "DomainName": "hassan-devops-url.makes.fyi",
+    "Status": "ISSUED",
+    "NotBefore": "2026-12-02T19:52:47+05:00",
+    "NotAfter": "2027-06-18T20:52:47+05:00",
+    "RenewalEligibility": "ELIGIBLE"
+  },
+  "dynamodb": {
+    "TableName": "url-mappings",
+    "TableArn": "arn:aws:dynamodb:ap-southeast-2:723695983829:table/url-mappings",
+    "TableStatus": "ACTIVE",
+    "KeySchema": [
+      {
+        "AttributeName": "shortCode",
+        "KeyType": "HASH"
+      }
+    ],
+    "AttributeDefinitions": [
+      {
+        "AttributeName": "shortCode",
+        "AttributeType": "S"
+      }
+    ],
+    "DeletionProtectionEnabled": true,
+    "BillingModeSummary": {
+      "BillingMode": "PAY_PER_REQUEST",
+      "LastUpdateToPayPerRequestDateTime": "2026-12-01T00:07:05.439000+05:00"
+    }
+  },
+  "budget": {
+    "BudgetName": "url-shortener-monthly",
+    "BudgetLimit": {
+      "Amount": "100.0",
+      "Unit": "USD"
+    },
+    "CostTypes": {
+      "IncludeTax": true,
+      "IncludeSubscription": true,
+      "UseBlended": false,
+      "IncludeRefund": false,
+      "IncludeCredit": false,
+      "IncludeUpfront": true,
+      "IncludeRecurring": true,
+      "IncludeOtherSubscription": true,
+      "IncludeSupport": true,
+      "IncludeDiscount": true,
+      "UseAmortized": false
+    },
+    "TimeUnit": "MONTHLY",
+    "TimePeriod": {
+      "Start": "2026-11-01T05:00:00+05:00",
+      "End": "2087-06-15T05:00:00+05:00"
+    },
+    "CalculatedSpend": {
+      "ActualSpend": {
+        "Amount": "0.0",
+        "Unit": "USD"
+      }
+    },
+    "BudgetType": "COST",
+    "LastUpdatedTime": "2026-12-02T15:44:53.939000+05:00",
+    "HealthStatus": {
+      "Status": "HEALTHY",
+      "LastUpdatedTime": "2026-12-02T15:44:53.393000+05:00"
+    }
+  },
+  "budget_notifications": [
+    {
+      "NotificationType": "ACTUAL",
+      "ComparisonOperator": "GREATER_THAN",
+      "Threshold": 100.0,
+      "NotificationState": "OK"
+    },
+    {
+      "NotificationType": "ACTUAL",
+      "ComparisonOperator": "GREATER_THAN",
+      "Threshold": 50.0,
+      "NotificationState": "OK"
+    },
+    {
+      "NotificationType": "ACTUAL",
+      "ComparisonOperator": "GREATER_THAN",
+      "Threshold": 80.0,
+      "NotificationState": "OK"
+    },
+    {
+      "NotificationType": "ACTUAL",
+      "ComparisonOperator": "GREATER_THAN",
+      "Threshold": 90.0,
+      "NotificationState": "OK"
+    }
+  ],
+  "scaling": [
+    {
+      "AutoScalingGroupName": "url-shortener-asg",
+      "PolicyName": "url-shortener-cpu",
+      "PolicyARN": "arn:aws:autoscaling:ap-southeast-2:723695983829:scalingPolicy:27f5fe58-fb48-4419-b371-c624c925c036:autoScalingGroupName/url-shortener-asg:policyName/url-shortener-cpu",
+      "PolicyType": "TargetTrackingScaling",
+      "StepAdjustments": [],
+      "Alarms": [
+        {
+          "AlarmName": "TargetTracking-url-shortener-asg-AlarmHigh-e14f2036-935e-412c-9f91-cbd5e3274c51",
+          "AlarmARN": "arn:aws:cloudwatch:ap-southeast-2:723695983829:alarm:TargetTracking-url-shortener-asg-AlarmHigh-e14f2036-935e-412c-9f91-cbd5e3274c51"
+        },
+        {
+          "AlarmName": "TargetTracking-url-shortener-asg-AlarmLow-e1f6fca8-5d3a-4d4f-b2e6-8b1c190433b1",
+          "AlarmARN": "arn:aws:cloudwatch:ap-southeast-2:723695983829:alarm:TargetTracking-url-shortener-asg-AlarmLow-e1f6fca8-5d3a-4d4f-b2e6-8b1c190433b1"
+        }
+      ],
+      "TargetTrackingConfiguration": {
+        "PredefinedMetricSpecification": {
+          "PredefinedMetricType": "ASGAverageCPUUtilization"
+        },
+        "TargetValue": 60.0,
+        "DisableScaleIn": false
+      },
+      "Enabled": true
+    }
+  ]
+}

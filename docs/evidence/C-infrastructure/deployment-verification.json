@@ -1,0 +1,1028 @@
+{
+  "verified_at_utc": "2026-12-02T16:33:21.692167+00:00",
+  "source": "GitHub workflow result and live AWS ASG/SSM responses",
+  "workflow": {
+    "conclusion": "success",
+    "databaseId": 46912478043,
+    "headSha": "991002be96531c0f02119538e71a2b04f98fa42a",
+    "jobs": [
+      {
+        "completedAt": "2026-12-02T15:16:11Z",
+        "conclusion": "success",
+        "databaseId": 143613208387,
+        "name": "Gitleaks",
+        "startedAt": "2026-12-02T15:16:06Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:16:07Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:16:07Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:08Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:16:07Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:10Z",
+            "conclusion": "success",
+            "name": "Scan all Git history",
+            "number": 3,
+            "startedAt": "2026-12-02T15:16:08Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:10Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 6,
+            "startedAt": "2026-12-02T15:16:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:10Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 7,
+            "startedAt": "2026-12-02T15:16:10Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613208387"
+      },
+      {
+        "completedAt": "2026-12-02T15:16:25Z",
+        "conclusion": "success",
+        "databaseId": 143613210417,
+        "name": "ESLint",
+        "startedAt": "2026-12-02T15:16:14Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:16:15Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:16:14Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:16Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:16:15Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:17Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "startedAt": "2026-12-02T15:16:16Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:23Z",
+            "conclusion": "success",
+            "name": "Run npm ci",
+            "number": 4,
+            "startedAt": "2026-12-02T15:16:17Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:23Z",
+            "conclusion": "success",
+            "name": "Run npm run lint",
+            "number": 5,
+            "startedAt": "2026-12-02T15:16:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:23Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 9,
+            "startedAt": "2026-12-02T15:16:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:24Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 10,
+            "startedAt": "2026-12-02T15:16:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:24Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "startedAt": "2026-12-02T15:16:24Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613210417"
+      },
+      {
+        "completedAt": "2026-12-02T15:16:41Z",
+        "conclusion": "success",
+        "databaseId": 143613211733,
+        "name": "Prettier",
+        "startedAt": "2026-12-02T15:16:28Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:16:29Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:16:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:30Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:16:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:33Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "startedAt": "2026-12-02T15:16:30Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:39Z",
+            "conclusion": "success",
+            "name": "Run npm ci",
+            "number": 4,
+            "startedAt": "2026-12-02T15:16:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:39Z",
+            "conclusion": "success",
+            "name": "Run npm run format:check",
+            "number": 5,
+            "startedAt": "2026-12-02T15:16:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:39Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 9,
+            "startedAt": "2026-12-02T15:16:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:40Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 10,
+            "startedAt": "2026-12-02T15:16:39Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:40Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "startedAt": "2026-12-02T15:16:40Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613211733"
+      },
+      {
+        "completedAt": "2026-12-02T15:16:51Z",
+        "conclusion": "success",
+        "databaseId": 143613213403,
+        "name": "Hadolint",
+        "startedAt": "2026-12-02T15:16:43Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:16:45Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:16:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:46Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:16:45Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:50Z",
+            "conclusion": "success",
+            "name": "Lint both Dockerfiles",
+            "number": 3,
+            "startedAt": "2026-12-02T15:16:46Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:50Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 6,
+            "startedAt": "2026-12-02T15:16:50Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:16:50Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 7,
+            "startedAt": "2026-12-02T15:16:50Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613213403"
+      },
+      {
+        "completedAt": "2026-12-02T15:17:07Z",
+        "conclusion": "success",
+        "databaseId": 143613216412,
+        "name": "ShellCheck",
+        "startedAt": "2026-12-02T15:16:55Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:16:59Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:16:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:03Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:16:59Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:04Z",
+            "conclusion": "success",
+            "name": "Check deployment scripts when present",
+            "number": 3,
+            "startedAt": "2026-12-02T15:17:03Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:04Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 6,
+            "startedAt": "2026-12-02T15:17:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:04Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 7,
+            "startedAt": "2026-12-02T15:17:04Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613216412"
+      },
+      {
+        "completedAt": "2026-12-02T15:17:24Z",
+        "conclusion": "success",
+        "databaseId": 143613219213,
+        "name": "Jest and coverage",
+        "startedAt": "2026-12-02T15:17:10Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:17:12Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:17:11Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:13Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:17:12Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:13Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "startedAt": "2026-12-02T15:17:13Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:18Z",
+            "conclusion": "success",
+            "name": "Run npm ci",
+            "number": 4,
+            "startedAt": "2026-12-02T15:17:13Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:19Z",
+            "conclusion": "success",
+            "name": "Run npm run test:coverage -- --runInBand",
+            "number": 5,
+            "startedAt": "2026-12-02T15:17:18Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:21Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 6,
+            "startedAt": "2026-12-02T15:17:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:21Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 11,
+            "startedAt": "2026-12-02T15:17:21Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:21Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 12,
+            "startedAt": "2026-12-02T15:17:21Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:21Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-02T15:17:21Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613219213"
+      },
+      {
+        "completedAt": "2026-12-02T15:18:15Z",
+        "conclusion": "success",
+        "databaseId": 143613220251,
+        "name": "SonarCloud quality gate",
+        "startedAt": "2026-12-02T15:17:26Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:17:28Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:17:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:29Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:17:28Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:29Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@v4",
+            "number": 3,
+            "startedAt": "2026-12-02T15:17:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:17:29Z",
+            "conclusion": "success",
+            "name": "Make Jest coverage paths relative to the repository root",
+            "number": 4,
+            "startedAt": "2026-12-02T15:17:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:14Z",
+            "conclusion": "success",
+            "name": "Analyze code and wait for the quality gate",
+            "number": 5,
+            "startedAt": "2026-12-02T15:17:29Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:14Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 10,
+            "startedAt": "2026-12-02T15:18:14Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:14Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "startedAt": "2026-12-02T15:18:14Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613220251"
+      },
+      {
+        "completedAt": "2026-12-02T15:18:50Z",
+        "conclusion": "success",
+        "databaseId": 143613221986,
+        "name": "Snyk dependency scan",
+        "startedAt": "2026-12-02T15:18:18Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:18:20Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:18:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:21Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:18:20Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:22Z",
+            "conclusion": "success",
+            "name": "Run actions/setup-node@v4",
+            "number": 3,
+            "startedAt": "2026-12-02T15:18:21Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:27Z",
+            "conclusion": "success",
+            "name": "Install locked dependencies for scanning",
+            "number": 4,
+            "startedAt": "2026-12-02T15:18:22Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:32Z",
+            "conclusion": "success",
+            "name": "Install Snyk CLI",
+            "number": 5,
+            "startedAt": "2026-12-02T15:18:27Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:47Z",
+            "conclusion": "success",
+            "name": "Scan locked dependencies including development dependencies",
+            "number": 6,
+            "startedAt": "2026-12-02T15:18:32Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:48Z",
+            "conclusion": "success",
+            "name": "Post Run actions/setup-node@v4",
+            "number": 11,
+            "startedAt": "2026-12-02T15:18:47Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:48Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 12,
+            "startedAt": "2026-12-02T15:18:48Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:48Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 13,
+            "startedAt": "2026-12-02T15:18:48Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613221986"
+      },
+      {
+        "completedAt": "2026-12-02T15:19:16Z",
+        "conclusion": "success",
+        "databaseId": 143613223043,
+        "name": "Build backend image",
+        "startedAt": "2026-12-02T15:18:53Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:18:55Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:18:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:56Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:18:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:10Z",
+            "conclusion": "success",
+            "name": "Build and save the tagged image",
+            "number": 3,
+            "startedAt": "2026-12-02T15:18:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:13Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 4,
+            "startedAt": "2026-12-02T15:19:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:14Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 8,
+            "startedAt": "2026-12-02T15:19:13Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:14Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 9,
+            "startedAt": "2026-12-02T15:19:14Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613223043"
+      },
+      {
+        "completedAt": "2026-12-02T15:19:05Z",
+        "conclusion": "success",
+        "databaseId": 143613224287,
+        "name": "Build frontend image",
+        "startedAt": "2026-12-02T15:18:53Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:18:55Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:18:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:18:56Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:18:55Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:00Z",
+            "conclusion": "success",
+            "name": "Build and save the tagged image",
+            "number": 3,
+            "startedAt": "2026-12-02T15:18:56Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:02Z",
+            "conclusion": "success",
+            "name": "Run actions/upload-artifact@v4",
+            "number": 4,
+            "startedAt": "2026-12-02T15:19:00Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:03Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 8,
+            "startedAt": "2026-12-02T15:19:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:03Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 9,
+            "startedAt": "2026-12-02T15:19:03Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613224287"
+      },
+      {
+        "completedAt": "2026-12-02T15:19:45Z",
+        "conclusion": "success",
+        "databaseId": 143613225255,
+        "name": "Trivy backend image",
+        "startedAt": "2026-12-02T15:19:19Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:19:24Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:19:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:32Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:19:24Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:41Z",
+            "conclusion": "success",
+            "name": "Scan the saved image",
+            "number": 3,
+            "startedAt": "2026-12-02T15:19:32Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:42Z",
+            "conclusion": "success",
+            "name": "Post Scan the saved image",
+            "number": 6,
+            "startedAt": "2026-12-02T15:19:41Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:42Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 7,
+            "startedAt": "2026-12-02T15:19:42Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613225255"
+      },
+      {
+        "completedAt": "2026-12-02T15:19:38Z",
+        "conclusion": "success",
+        "databaseId": 143613225417,
+        "name": "Trivy frontend image",
+        "startedAt": "2026-12-02T15:19:18Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:19:21Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:19:19Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:23Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:19:21Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:31Z",
+            "conclusion": "success",
+            "name": "Scan the saved image",
+            "number": 3,
+            "startedAt": "2026-12-02T15:19:23Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:36Z",
+            "conclusion": "success",
+            "name": "Post Scan the saved image",
+            "number": 6,
+            "startedAt": "2026-12-02T15:19:31Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:19:37Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 7,
+            "startedAt": "2026-12-02T15:19:36Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613225417"
+      },
+      {
+        "completedAt": "2026-12-02T15:39:36Z",
+        "conclusion": "success",
+        "databaseId": 143613227323,
+        "name": "Publish images to ECR",
+        "startedAt": "2026-12-02T15:38:53Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T15:38:57Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T15:38:54Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:39:01Z",
+            "conclusion": "success",
+            "name": "Run actions/download-artifact@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T15:38:57Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:39:02Z",
+            "conclusion": "success",
+            "name": "Run aws-actions/configure-aws-credentials@v6",
+            "number": 3,
+            "startedAt": "2026-12-02T15:39:01Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:39:04Z",
+            "conclusion": "success",
+            "name": "Run aws-actions/amazon-ecr-login@v2",
+            "number": 4,
+            "startedAt": "2026-12-02T15:39:02Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:39:33Z",
+            "conclusion": "success",
+            "name": "Push the scanned images with commit SHA and version tags",
+            "number": 5,
+            "startedAt": "2026-12-02T15:39:04Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:39:33Z",
+            "conclusion": "success",
+            "name": "Post Run aws-actions/amazon-ecr-login@v2",
+            "number": 9,
+            "startedAt": "2026-12-02T15:39:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:39:33Z",
+            "conclusion": "success",
+            "name": "Post Run aws-actions/configure-aws-credentials@v6",
+            "number": 10,
+            "startedAt": "2026-12-02T15:39:33Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T15:39:33Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 11,
+            "startedAt": "2026-12-02T15:39:33Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613227323"
+      },
+      {
+        "completedAt": "2026-12-02T16:30:47Z",
+        "conclusion": "success",
+        "databaseId": 143613227402,
+        "name": "Deploy to production",
+        "startedAt": "2026-12-02T16:16:07Z",
+        "status": "completed",
+        "steps": [
+          {
+            "completedAt": "2026-12-02T16:16:09Z",
+            "conclusion": "success",
+            "name": "Set up job",
+            "number": 1,
+            "startedAt": "2026-12-02T16:16:08Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T16:16:10Z",
+            "conclusion": "success",
+            "name": "Run actions/checkout@v4",
+            "number": 2,
+            "startedAt": "2026-12-02T16:16:09Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T16:16:12Z",
+            "conclusion": "success",
+            "name": "Run aws-actions/configure-aws-credentials@v6",
+            "number": 3,
+            "startedAt": "2026-12-02T16:16:10Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T16:30:44Z",
+            "conclusion": "success",
+            "name": "Rolling deployment with smoke test and automatic rollback",
+            "number": 4,
+            "startedAt": "2026-12-02T16:16:12Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T16:30:44Z",
+            "conclusion": "success",
+            "name": "Post Run aws-actions/configure-aws-credentials@v6",
+            "number": 7,
+            "startedAt": "2026-12-02T16:30:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T16:30:44Z",
+            "conclusion": "success",
+            "name": "Post Run actions/checkout@v4",
+            "number": 8,
+            "startedAt": "2026-12-02T16:30:44Z",
+            "status": "completed"
+          },
+          {
+            "completedAt": "2026-12-02T16:30:44Z",
+            "conclusion": "success",
+            "name": "Complete job",
+            "number": 9,
+            "startedAt": "2026-12-02T16:30:44Z",
+            "status": "completed"
+          }
+        ],
+        "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043/job/143613227402"
+      }
+    ],
+    "status": "completed",
+    "url": "https://github.com/laibulous/devops-project/actions/runs/46912478043"
+  },
+  "asg": {
+    "AutoScalingGroupName": "url-shortener-asg",
+    "AutoScalingGroupARN": "arn:aws:autoscaling:ap-southeast-2:723695983829:autoScalingGroup:7c738867-bc20-4b85-9f16-af002a28b6cb:autoScalingGroupName/url-shortener-asg",
+    "LaunchTemplate": {
+      "LaunchTemplateId": "lt-0f62cd5165ac0d404",
+      "LaunchTemplateName": "url-shortener-218f9447782e2a46c900b41bdc",
+      "Version": "2"
+    },
+    "MinSize": 2,
+    "MaxSize": 4,
+    "DesiredCapacity": 2,
+    "DefaultCooldown": 300,
+    "AvailabilityZones": [
+      "ap-southeast-2b",
+      "ap-southeast-2a"
+    ],
+    "AvailabilityZoneIds": [
+      "apse2-az3",
+      "apse2-az1"
+    ],
+    "LoadBalancerNames": [],
+    "TargetGroupARNs": [
+      "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-backend/17aa4601195f181a",
+      "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-frontend/7fce7a3ec24707c8"
+    ],
+    "HealthCheckType": "ELB",
+    "HealthCheckGracePeriod": 600,
+    "Instances": [
+      {
+        "InstanceId": "i-09672de0d4392970d",
+        "InstanceType": "t3.micro",
+        "AvailabilityZone": "ap-southeast-2b",
+        "AvailabilityZoneId": "apse2-az3",
+        "LifecycleState": "InService",
+        "HealthStatus": "Healthy",
+        "LaunchTemplate": {
+          "LaunchTemplateId": "lt-0f62cd5165ac0d404",
+          "LaunchTemplateName": "url-shortener-218f9447782e2a46c900b41bdc",
+          "Version": "2"
+        },
+        "ProtectedFromScaleIn": false
+      },
+      {
+        "InstanceId": "i-0a90c5128756c6137",
+        "InstanceType": "t3.micro",
+        "AvailabilityZone": "ap-southeast-2a",
+        "AvailabilityZoneId": "apse2-az1",
+        "LifecycleState": "InService",
+        "HealthStatus": "Healthy",
+        "LaunchTemplate": {
+          "LaunchTemplateId": "lt-0f62cd5165ac0d404",
+          "LaunchTemplateName": "url-shortener-218f9447782e2a46c900b41bdc",
+          "Version": "2"
+        },
+        "ProtectedFromScaleIn": false
+      }
+    ],
+    "CreatedTime": "2026-12-02T15:59:37.470000+00:00",
+    "SuspendedProcesses": [],
+    "VPCZoneIdentifier": "subnet-0ac3ae8501df604c5,subnet-0736723d6fea042da",
+    "EnabledMetrics": [],
+    "Tags": [
+      {
+        "ResourceId": "url-shortener-asg",
+        "ResourceType": "auto-scaling-group",
+        "Key": "Project",
+        "Value": "url-shortener",
+        "PropagateAtLaunch": true
+      }
+    ],
+    "TerminationPolicies": [
+      "Default"
+    ],
+    "NewInstancesProtectedFromScaleIn": false,
+    "ServiceLinkedRoleARN": "arn:aws:iam::723695983829:role/aws-service-role/autoscaling.amazonaws.com/AWSServiceRoleForAutoScaling",
+    "DefaultInstanceWarmup": 300,
+    "TrafficSources": [
+      {
+        "Identifier": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-backend/17aa4601195f181a",
+        "Type": "elbv2"
+      },
+      {
+        "Identifier": "arn:aws:elasticloadbalancing:ap-southeast-2:723695983829:targetgroup/url-shortener-frontend/7fce7a3ec24707c8",
+        "Type": "elbv2"
+      }
+    ],
+    "AvailabilityZoneDistribution": {
+      "CapacityDistributionStrategy": "balanced-best-effort"
+    },
+    "CapacityReservationSpecification": {
+      "CapacityReservationPreference": "default"
+    },
+    "InstanceLifecyclePolicy": {
+      "RetentionTriggers": {
+        "TerminateHookAbandon": "terminate"
+      }
+    }
+  },
+  "refresh": {
+    "InstanceRefreshId": "08b9a406-7205-429e-a6e4-7ebcf6d3eadb",
+    "AutoScalingGroupName": "url-shortener-asg",
+    "Status": "Successful",
+    "StartTime": "2026-12-02T16:16:34+00:00",
+    "EndTime": "2026-12-02T16:30:22+00:00",
+    "PercentageComplete": 100,
+    "InstancesToUpdate": 0,
+    "Preferences": {
+      "MinHealthyPercentage": 100,
+      "InstanceWarmup": 300,
+      "SkipMatching": true,
+      "AutoRollback": false,
+      "AlarmSpecification": {},
+      "MaxHealthyPercentage": 150
+    },
+    "Strategy": "Rolling"
+  },
+  "working_release": "991002be96531c0f02119538e71a2b04f98fa42a"
+}

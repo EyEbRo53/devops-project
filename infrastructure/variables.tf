@@ -103,6 +103,28 @@ variable "github_repository" {
   }
 }
 
+variable "github_owner_id" {
+  description = "Immutable GitHub owner ID from the repository API; update when transferring the repository."
+  type        = string
+  default     = "115396492"
+
+  validation {
+    condition     = can(regex("^[0-9]+$", var.github_owner_id))
+    error_message = "Use the numeric GitHub owner ID."
+  }
+}
+
+variable "github_repository_id" {
+  description = "Immutable GitHub repository ID from the repository API."
+  type        = string
+  default     = "1476892593"
+
+  validation {
+    condition     = can(regex("^[0-9]+$", var.github_repository_id))
+    error_message = "Use the numeric GitHub repository ID."
+  }
+}
+
 variable "existing_github_oidc_provider_arn" {
   description = "Existing GitHub OIDC provider ARN, or null to create one."
   type        = string
@@ -137,8 +159,8 @@ variable "enable_application" {
   default     = false
 
   validation {
-    condition     = !var.enable_application || (var.deployment_ami_id != null && var.initial_release_tag != null && var.alb_certificate_arn != null && var.application_domain_name != null)
-    error_message = "Enabling the application requires deployment_ami_id, initial_release_tag, alb_certificate_arn and application_domain_name."
+    condition     = !var.enable_application || (var.deployment_ami_id != null && var.initial_release_tag != null && var.application_domain_name != null && (var.alb_certificate_arn != null || var.manage_application_dns))
+    error_message = "Enabling the application requires an AMI, release tag, hostname and either an existing certificate or Terraform-managed DNS/certificate."
   }
 }
 
@@ -150,6 +172,17 @@ variable "alb_certificate_arn" {
   validation {
     condition     = var.alb_certificate_arn == null ? true : can(regex("^arn:aws:acm:${var.aws_region}:${var.aws_account_id}:certificate/[0-9a-f-]{36}$", var.alb_certificate_arn))
     error_message = "Use an ACM certificate ARN from aws_account_id in aws_region."
+  }
+}
+
+variable "manage_application_dns" {
+  description = "Create a delegated Route 53 zone and DNS-validated ACM certificate for application_domain_name."
+  type        = bool
+  default     = false
+
+  validation {
+    condition     = !var.manage_application_dns || (var.application_domain_name != null && var.alb_certificate_arn == null)
+    error_message = "Managed DNS requires application_domain_name and no existing alb_certificate_arn."
   }
 }
 
