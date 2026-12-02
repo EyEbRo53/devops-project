@@ -13,6 +13,8 @@ budget_email       = "you@example.com"
 monthly_budget_usd = 100
 
 github_repository                 = "laibulous/devops-project"
+github_owner_id                   = "115396492"
+github_repository_id              = "1476892593"
 existing_github_oidc_provider_arn = null
 cloudwatch_namespace              = "CWAgent"
 deployment_ami_id                 = null # Pin an Amazon Linux 2023 x86_64 AMI before C7.
@@ -21,5 +23,6 @@ deployment_ami_id                 = null # Pin an Amazon Linux 2023 x86_64 AMI b
 enable_application      = false
 initial_release_tag     = null # Same commit SHA or semantic version in both repositories.
 alb_certificate_arn     = null # Issued/imported ACM certificate for a domain you control.
+manage_application_dns  = false # Set true to provision a Route 53 zone and ACM certificate instead.
 application_domain_name = null # Matching hostname; point its DNS record to alb_dns_name.
 instance_type           = "t3.micro"

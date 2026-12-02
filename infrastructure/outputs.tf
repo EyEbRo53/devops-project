@@ -100,6 +100,16 @@ output "alb_dns_name" {
   value       = var.enable_application ? aws_lb.application[0].dns_name : null
 }
 
+output "application_name_servers" {
+  description = "Delegate application_domain_name to these nameservers at the hostname provider."
+  value       = var.manage_application_dns ? aws_route53_zone.application[0].name_servers : []
+}
+
+output "application_certificate_arn" {
+  description = "The managed or supplied certificate used by the HTTPS listener."
+  value       = var.manage_application_dns ? aws_acm_certificate.application[0].arn : var.alb_certificate_arn
+}
+
 output "alb_arn_suffix" {
   description = "Load balancer metric dimension for Member E."
   value       = var.enable_application ? aws_lb.application[0].arn_suffix : null
@@ -119,4 +129,15 @@ output "launch_template_id" {
 
 output "autoscaling_group_name" {
   value = var.enable_application ? aws_autoscaling_group.application[0].name : null
+}
+
+output "github_actions_variables" {
+  description = "Non-secret variables for B's workflows. ASG_NAME and APP_URL are null until the application is enabled."
+  value = {
+    AWS_REGION          = var.aws_region
+    AWS_CI_ROLE_ARN     = aws_iam_role.ci.arn
+    AWS_DEPLOY_ROLE_ARN = aws_iam_role.deployment.arn
+    ASG_NAME            = var.enable_application ? aws_autoscaling_group.application[0].name : null
+    APP_URL             = var.enable_application ? "https://${var.application_domain_name}" : null
+  }
 }

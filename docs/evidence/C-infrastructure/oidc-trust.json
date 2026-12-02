@@ -1,0 +1,43 @@
+{
+  "verified_at_utc": "2026-12-02T15:38:46.599849+00:00",
+  "account_id": "723695983829",
+  "source": "AWS IAM GetRole after Terraform apply",
+  "roles": {
+    "url-shortener-ci": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Federated": "arn:aws:iam::723695983829:oidc-provider/token.actions.githubusercontent.com"
+          },
+          "Action": "sts:AssumeRoleWithWebIdentity",
+          "Condition": {
+            "StringEquals": {
+              "token.actions.githubusercontent.com:sub": "repo:laibulous@115396492/devops-project@1476892593:ref:refs/heads/main",
+              "token.actions.githubusercontent.com:aud": "sts.amazonaws.com"
+            }
+          }
+        }
+      ]
+    },
+    "url-shortener-deploy": {
+      "Version": "2012-10-17",
+      "Statement": [
+        {
+          "Effect": "Allow",
+          "Principal": {
+            "Federated": "arn:aws:iam::723695983829:oidc-provider/token.actions.githubusercontent.com"
+          },
+          "Action": "sts:AssumeRoleWithWebIdentity",
+          "Condition": {
+            "StringEquals": {
+              "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
+              "token.actions.githubusercontent.com:sub": "repo:laibulous@115396492/devops-project@1476892593:ref:refs/heads/main"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

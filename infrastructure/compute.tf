@@ -103,8 +103,8 @@ resource "aws_launch_template" "application" {
   }))
 
   lifecycle {
-    # B copies the active version and changes only RELEASE_TAG for each release.
-    ignore_changes = [user_data]
+    # B owns the release user data and version description after initial creation.
+    ignore_changes = [user_data, description]
   }
 
   # A missing initial image must fail before any application instance can launch.
@@ -125,6 +125,8 @@ resource "aws_autoscaling_group" "application" {
   default_instance_warmup   = 300
   min_elb_capacity          = 2
   wait_for_capacity_timeout = "20m"
+  # A new account's service role can take time to propagate; still require healthy capacity.
+  ignore_failed_scaling_activities = true
 
   launch_template {
     id      = aws_launch_template.application[0].id

@@ -1,3 +1,52 @@
+# Delegate this hostname to these nameservers before the first full apply.
+resource "aws_route53_zone" "application" {
+  count = var.manage_application_dns ? 1 : 0
+
+  name = var.application_domain_name
+}
+
+resource "aws_acm_certificate" "application" {
+  count = var.manage_application_dns ? 1 : 0
+
+  domain_name       = var.application_domain_name
+  validation_method = "DNS"
+
+  lifecycle {
+    create_before_destroy = true
+  }
+}
+
+resource "aws_route53_record" "certificate_validation" {
+  count = var.manage_application_dns ? 1 : 0
+
+  zone_id = aws_route53_zone.application[0].zone_id
+  name    = one(aws_acm_certificate.application[0].domain_validation_options).resource_record_name
+  type    = one(aws_acm_certificate.application[0].domain_validation_options).resource_record_type
+  ttl     = 60
+  records = [one(aws_acm_certificate.application[0].domain_validation_options).resource_record_value]
+}
+
+resource "aws_acm_certificate_validation" "application" {
+  count = var.manage_application_dns ? 1 : 0
+
+  certificate_arn         = aws_acm_certificate.application[0].arn
+  validation_record_fqdns = aws_route53_record.certificate_validation[*].fqdn
+}
+
+resource "aws_route53_record" "application" {
+  count = var.manage_application_dns && var.enable_application ? 1 : 0
+
+  zone_id = aws_route53_zone.application[0].zone_id
+  name    = var.application_domain_name
+  type    = "A"
+
+  alias {
+    name                   = aws_lb.application[0].dns_name
+    zone_id                = aws_lb.application[0].zone_id
+    evaluate_target_health = true
+  }
+}
+
 resource "aws_lb" "application" {
   count = var.enable_application ? 1 : 0
 
@@ -104,7 +153,7 @@ resource "aws_s3_bucket_policy" "alb_logs" {
         Resource  = "${aws_s3_bucket.logs["alb"].arn}/alb/AWSLogs/${var.aws_account_id}/*"
         Condition = {
           ArnLike = {
-            "aws:SourceArn" = "arn:aws:elasticloadbalancing:${var.aws_region}:${var.aws_account_id}:loadbalancer/app/${var.project_name}-alb/*"
+            "aws:SourceArn" = "arn:aws:elasticloadbalancing:${var.aws_region}:${var.aws_account_id}:loadbalancer/*"
           }
         }
       },
@@ -115,7 +164,8 @@ resource "aws_s3_bucket_policy" "alb_logs" {
         Action    = "s3:*"
         Resource  = [aws_s3_bucket.logs["alb"].arn, "${aws_s3_bucket.logs["alb"].arn}/*"]
         Condition = {
-          Bool = { "aws:SecureTransport" = "false" }
+          # AWS redacts transport context on service-to-service log delivery.
+          Bool = { "aws:SecureTransport" = "false", "aws:PrincipalIsAWSService" = "false" }
         }
       }
     ]
@@ -147,7 +197,7 @@ resource "aws_s3_bucket_policy" "s3_access_logs" {
         Action    = "s3:*"
         Resource  = [aws_s3_bucket.logs["s3-access"].arn, "${aws_s3_bucket.logs["s3-access"].arn}/*"]
         Condition = {
-          Bool = { "aws:SecureTransport" = "false" }
+          Bool = { "aws:SecureTransport" = "false", "aws:PrincipalIsAWSService" = "false" }
         }
       }
     ]
@@ -228,7 +278,7 @@ resource "aws_lb_listener" "https" {
   port              = 443
   protocol          = "HTTPS"
   ssl_policy        = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09"
-  certificate_arn   = var.alb_certificate_arn
+  certificate_arn   = var.manage_application_dns ? aws_acm_certificate_validation.application[0].certificate_arn : var.alb_certificate_arn
 
   default_action {
     type             = "forward"
