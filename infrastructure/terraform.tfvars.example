@@ -1,0 +1,25 @@
+aws_region     = "ap-southeast-2"
+aws_account_id = "123456789012" # Replace with your AWS account ID.
+project_name   = "url-shortener"
+
+availability_zones   = ["ap-southeast-2a", "ap-southeast-2b"]
+vpc_cidr             = "10.20.0.0/16"
+public_subnet_cidrs  = ["10.20.1.0/24", "10.20.2.0/24"]
+private_subnet_cidrs = ["10.20.11.0/24", "10.20.12.0/24"]
+table_name           = "url-mappings"
+
+# An alert threshold, not a spending cap. Keep your real email in the ignored tfvars.
+budget_email       = "you@example.com"
+monthly_budget_usd = 100
+
+github_repository                 = "laibulous/devops-project"
+existing_github_oidc_provider_arn = null
+cloudwatch_namespace              = "CWAgent"
+deployment_ami_id                 = null # Pin an Amazon Linux 2023 x86_64 AMI before C7.
+
+# Keep disabled until B publishes both scanned images and AWS provisioning is approved.
+enable_application      = false
+initial_release_tag     = null # Same commit SHA or semantic version in both repositories.
+alb_certificate_arn     = null # Issued/imported ACM certificate for a domain you control.
+application_domain_name = null # Matching hostname; point its DNS record to alb_dns_name.
+instance_type           = "t3.micro"

@@ -1,0 +1,71 @@
+#!/bin/bash
+set -euo pipefail
+umask 077
+
+# Member B changes this single assignment in a copy of the active template version.
+RELEASE_TAG='${release_tag}'
+
+dnf install -y docker awscli-2 amazon-ssm-agent
+systemctl enable --now docker amazon-ssm-agent
+
+# Pin the x86_64 Compose plugin and verify the official release checksum.
+install -d /usr/local/lib/docker/cli-plugins
+curl --fail --silent --show-error --location --retry 3 \
+  https://github.com/docker/compose/releases/download/v5.6.0/docker-compose-linux-x86_64 \
+  -o /usr/local/lib/docker/cli-plugins/docker-compose
+echo '40343e21ca777173e69cff5dbafeb37c6f81f3b0d57d9e597f036e95eb63e76a  /usr/local/lib/docker/cli-plugins/docker-compose' | sha256sum --check
+chmod 755 /usr/local/lib/docker/cli-plugins/docker-compose
+docker compose version
+
+install -d -m 700 /opt/url-shortener
+cd /opt/url-shortener
+
+# Reuse A's production file exactly; no GitHub token or mutable download at boot.
+base64 --decode > docker-compose.prod.yml <<'COMPOSE'
+${compose_base64}
+COMPOSE
+
+base64 --decode > .env <<'ENVIRONMENT'
+${environment_base64}
+ENVIRONMENT
+printf 'FRONTEND_IMAGE=%s:%s\n' '${frontend_repository_url}' "$RELEASE_TAG" >> .env
+printf 'BACKEND_IMAGE=%s:%s\n' '${backend_repository_url}' "$RELEASE_TAG" >> .env
+
+aws ecr get-login-password --region '${aws_region}' |
+  docker login --username AWS --password-stdin '${registry_url}'
+docker compose --project-name url-shortener -f docker-compose.prod.yml config --quiet
+docker compose --project-name url-shortener -f docker-compose.prod.yml pull
+docker logout '${registry_url}'
+
+cat > /etc/systemd/system/url-shortener.service <<'SERVICE'
+[Unit]
+Description=URL shortener production containers
+Requires=docker.service
+After=docker.service network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+WorkingDirectory=/opt/url-shortener
+ExecStart=/usr/bin/docker compose --project-name url-shortener -f docker-compose.prod.yml up -d --pull never
+ExecStop=/usr/bin/docker compose --project-name url-shortener -f docker-compose.prod.yml stop
+TimeoutStartSec=180
+
+[Install]
+WantedBy=multi-user.target
+SERVICE
+
+systemctl daemon-reload
+systemctl enable --now url-shortener.service
+
+# Fail bootstrap if either container never becomes ready; ALB checks both too.
+for attempt in {1..90}; do
+  if curl --fail --silent --max-time 2 http://127.0.0.1:8080/health > /dev/null &&
+    curl --fail --silent --max-time 2 http://127.0.0.1:3000/api/health > /dev/null; then
+    exit 0
+  fi
+  sleep 2
+done
+echo 'Application health checks failed; inspect cloud-init-output.log and Docker logs.' >&2
+exit 1

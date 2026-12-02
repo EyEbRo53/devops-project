@@ -1,0 +1,18 @@
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tflock
+*.tfplan
+*.plan
+tfplan
+*.tfvars
+*.tfvars.json
+*.tfbackend
+crash.log
+crash.*.log
+.terraformrc
+terraform.rc
+
+# Keep examples and the provider dependency lock file in version control.
+!terraform.tfvars.example
+!.terraform.lock.hcl
