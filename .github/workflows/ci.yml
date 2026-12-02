@@ -98,7 +98,7 @@ jobs:
           node-version: '22'
       - run: npm ci
       - run: npm run test:coverage -- --runInBand
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: jest-coverage
           path: backend/coverage/lcov.info
@@ -165,7 +165,7 @@ jobs:
           image="url-shortener-$SERVICE:$GITHUB_SHA"
           docker build --tag "$image" "./$SERVICE"
           docker save --output "$RUNNER_TEMP/$SERVICE.tar" "$image"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.service }}-image-${{ github.sha }}
           path: ${{ runner.temp }}/${{ matrix.service }}.tar
